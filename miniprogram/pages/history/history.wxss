@@ -1,0 +1,247 @@
+.page {
+  min-height: 100vh;
+  background: #F5F6F8;
+  padding-bottom: 40rpx;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background: #FFFFFF;
+  color: #1E293B;
+  border-bottom: 1rpx solid #E2E8F0;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.nav-right {
+  font-size: 28rpx;
+  color: #2DB5A5;
+  padding: 8rpx 24rpx;
+  border: 1rpx solid #2DB5A5;
+  border-radius: 8rpx;
+}
+
+.month-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24rpx;
+  gap: 40rpx;
+}
+
+.month-arrow {
+  font-size: 34rpx;
+  color: #94A3B8;
+  padding: 8rpx 16rpx;
+}
+
+.month-arrow-svg {
+  width: 36rpx;
+  height: 36rpx;
+  padding: 8rpx;
+}
+
+.month-text {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.week-header {
+  display: flex;
+  padding: 0 16rpx;
+}
+
+.week-cell {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: #94A3B8;
+  padding: 12rpx 0;
+  line-height: 1.4;
+}
+
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 16rpx;
+}
+
+.day-cell {
+  width: calc(100% / 7);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  margin: 4rpx 0;
+  position: relative;
+}
+
+.day-cell.empty {
+  background: transparent !important;
+}
+
+.day-num {
+  font-size: 28rpx;
+  color: #1E293B;
+}
+
+.day-cell.today .day-num {
+  font-weight: bold;
+  color: #2DB5A5;
+  border: 2rpx solid #2DB5A5;
+  border-radius: 50%;
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-cell.has-record {
+  cursor: pointer;
+}
+
+.backfill-dot {
+  width: 8rpx;
+  height: 8rpx;
+  background: #2DB5A5;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 6rpx;
+  right: 6rpx;
+}
+
+/* 色块说明 */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  padding: 24rpx;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: #94A3B8;
+  line-height: 1.4;
+}
+
+.legend-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 4rpx;
+}
+
+/* 详情卡片 */
+.detail-card {
+  margin: 0 32rpx 24rpx;
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.detail-date {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 12rpx;
+}
+
+.detail-row {
+  display: flex;
+  padding: 6rpx 0;
+  font-size: 28rpx;
+}
+
+.detail-label {
+  color: #94A3B8;
+  min-width: 160rpx;
+}
+
+.detail-value {
+  color: #1E293B;
+}
+
+.detail-value.pollen {
+  color: #F59E0B;
+  font-weight: bold;
+}
+
+/* 月度统计 */
+.stats-card {
+  margin: 0 32rpx;
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.stats-title-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.stats-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 10rpx;
+}
+
+.stats-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.3;
+}
+
+.stats-row {
+  padding: 6rpx 0;
+  font-size: 28rpx;
+  color: #1E293B;
+}
+
+.stats-detail {
+  padding: 8rpx 0;
+  font-size: 24rpx;
+  color: #94A3B8;
+  line-height: 1.4;
+}
+
+.stats-highlight {
+  color: #F59E0B;
+  font-weight: bold;
+}
+
+.report-btn {
+  margin-top: 24rpx;
+  padding: 20rpx 0;
+  background: #2DB5A5;
+  border-radius: 18rpx;
+  text-align: center;
+  color: white;
+  font-size: 28rpx;
+  box-shadow: 0 4rpx 20rpx rgba(45, 181, 165, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-btn-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 8rpx;
+}

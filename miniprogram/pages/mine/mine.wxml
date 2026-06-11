@@ -1,0 +1,212 @@
+<view class="page">
+  <view class="header">
+    <text class="header-title">我的</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{profile}}" class="content">
+    <!-- 过敏档案卡片 -->
+    <view class="card profile-card">
+      <view class="card-title-row">
+        <image class="card-title-icon" src="/images/icons/pollen.svg"/>
+        <text class="card-title">过敏档案</text>
+      </view>
+      <view class="profile-row">
+        <text class="profile-label">累计记录：</text>
+        <text class="profile-value">{{profile.total_checkins || 0}} 天</text>
+        <text class="profile-value-sub" wx:if="{{stats.streak > 1}}"> · 连续{{stats.streak}}天</text>
+      </view>
+      <view class="profile-row">
+        <text class="profile-label">使用天数：</text>
+        <text class="profile-value">{{profile.use_days || 0}} 天</text>
+      </view>
+      <view class="profile-row" bindtap="showAllergyPicker">
+        <text class="profile-label">过敏类型：</text>
+        <text class="profile-value allergy-link">{{profile.allergy_type === 'spring' ? '春季型' : profile.allergy_type === 'autumn' ? '秋季型' : profile.allergy_type === 'all_year' ? '全年型' : '不确定'}}</text>
+        <image class="arrow-svg" src="/images/icons/chevron-right.svg"/>
+      </view>
+    </view>
+
+    <!-- 过敏画像卡片 -->
+    <view class="card portrait-card" wx:if="{{stats}}">
+      <view class="card-title-row">
+        <image class="card-title-icon" src="/images/icons/chart.svg"/>
+        <text class="card-title">过敏画像</text>
+      </view>
+
+      <!-- 一句话小结 -->
+      <view class="portrait-section" wx:if="{{stats.top_tag}}">
+        <text class="portrait-summary">
+          你最常出现的症状是<text class="portrait-highlight">「{{stats.top_tag.tag}}」</text>（{{stats.top_tag.pct}}%）{{stats.severity_summary}}
+        </text>
+      </view>
+
+      <!-- 常见症状标签 -->
+      <view class="portrait-section" wx:if="{{stats.tag_dist.length > 0}}">
+        <text class="portrait-subtitle">常见症状</text>
+        <view class="portrait-tags">
+          <text class="portrait-tag" wx:for="{{stats.tag_dist}}" wx:key="tag">{{item.tag}} {{item.pct}}%</text>
+        </view>
+      </view>
+
+      <!-- 严重程度分布 -->
+      <view class="portrait-section">
+        <text class="portrait-subtitle">严重程度</text>
+        <view class="portrait-bars">
+          <view class="portrait-bar-row" wx:for="{{stats.severity_dist}}" wx:key="level">
+            <text class="portrait-bar-label">{{item.label}}</text>
+            <view class="portrait-bar-bg">
+              <view class="portrait-bar-fill portrait-bar-fill-severity" style="width: {{item.pct > 100 ? 100 : item.pct}}%; background: {{item.color}};"></view>
+            </view>
+            <text class="portrait-bar-num">{{item.pct}}%</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 花粉关联 -->
+      <view class="portrait-section" wx:if="{{stats.high_pollen_rate !== null}}">
+        <text class="portrait-subtitle">花粉关联</text>
+        <text class="portrait-insight">花粉高时（≥5）不适率 <text class="portrait-highlight">{{stats.high_pollen_rate}}%</text></text>
+      </view>
+
+      <!-- 重灾月 -->
+      <view class="portrait-section" wx:if="{{stats.worst_months.length > 0}}">
+        <text class="portrait-subtitle">高发月份</text>
+        <view class="portrait-tags">
+          <text class="portrait-tag" wx:for="{{stats.worst_months}}" wx:key="month">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 设置列表 -->
+    <view class="card">
+      <view class="setting-item" bindtap="goCityPicker">
+        <view class="setting-left">
+          <image class="setting-icon" src="/images/icons/location.svg"/>
+          <text class="setting-label">城市设置</text>
+        </view>
+        <view class="setting-right">
+          <text class="setting-value">{{profile.city || '北京'}}</text>
+          <image class="arrow-svg" src="/images/icons/chevron-right.svg"/>
+        </view>
+      </view>
+
+      <view class="setting-item" bindtap="onPushToggleTap">
+        <view class="setting-left">
+          <image class="setting-icon" src="/images/icons/bell.svg"/>
+          <text class="setting-label">记录提醒</text>
+        </view>
+        <view class="setting-right">
+          <switch
+            checked="{{profile.push_enabled}}"
+            color="#2DB5A5"
+            disabled
+          />
+        </view>
+      </view>
+      <view class="setting-item" bindtap="showPushTimePicker" wx:if="{{profile.push_enabled}}">
+        <view class="setting-left">
+          <image class="setting-icon" src="/images/icons/clock.svg"/>
+          <text class="setting-label">提醒时间</text>
+        </view>
+        <view class="setting-right">
+          <text class="setting-value">{{profile.push_time || '21:00'}}</text>
+          <image class="arrow-svg" src="/images/icons/chevron-right.svg"/>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="card">
+      <view class="setting-item" bindtap="goReport">
+        <view class="setting-left">
+          <image class="setting-icon" src="/images/icons/document.svg"/>
+          <text class="setting-label">过敏报告</text>
+        </view>
+        <image class="arrow-svg" src="/images/icons/chevron-right.svg"/>
+      </view>
+    </view>
+
+    <!-- 其他 -->
+    <view class="card">
+      <view class="setting-item" bindtap="goAbout">
+        <view class="setting-left">
+          <image class="setting-icon" src="/images/icons/info.svg"/>
+          <text class="setting-label">关于好鼻必</text>
+        </view>
+        <image class="arrow-svg" src="/images/icons/chevron-right.svg"/>
+      </view>
+      <view class="setting-item" bindtap="goDisclaimer">
+        <view class="setting-left">
+          <image class="setting-icon" src="/images/icons/clipboard.svg"/>
+          <text class="setting-label">免责声明</text>
+        </view>
+        <image class="arrow-svg" src="/images/icons/chevron-right.svg"/>
+      </view>
+      <view class="setting-item" bindtap="goFeedback">
+        <view class="setting-left">
+          <image class="setting-icon" src="/images/icons/chat.svg"/>
+          <text class="setting-label">意见反馈</text>
+        </view>
+        <image class="arrow-svg" src="/images/icons/chevron-right.svg"/>
+      </view>
+    </view>
+
+    <text class="version">当前版本：v1.0.0</text>
+  </view>
+
+  <!-- 过敏类型选择弹窗 -->
+  <view class="mask {{showAllergyPicker ? 'show' : ''}}" bindtap="hideAllergyPicker"></view>
+  <view class="picker-sheet {{showAllergyPicker ? 'show' : ''}}">
+    <text class="picker-title">你的过敏高发季节是？</text>
+    <view
+      wx:for="{{allergyTypes}}"
+      wx:key="value"
+      class="picker-option"
+      data-type="{{item.value}}"
+      bindtap="selectAllergyType"
+    >
+      <text class="picker-icon">{{item.icon}}</text>
+      <view class="picker-info">
+        <text class="picker-label">{{item.label}}</text>
+        <text class="picker-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推送时间选择弹窗 -->
+  <view class="mask {{showPushTimePicker ? 'show' : ''}}" bindtap="hidePushTimePicker"></view>
+  <view class="picker-sheet {{showPushTimePicker ? 'show' : ''}}">
+    <text class="picker-title">选择提醒时间</text>
+    <view
+      wx:for="{{pushTimeOptions}}"
+      wx:key="*this"
+      class="picker-option {{profile.push_time === item ? 'selected' : ''}}"
+      data-time="{{item}}"
+      bindtap="selectPushTime"
+    >
+      <view class="picker-info">
+        <text class="picker-label">{{item}}</text>
+        <text class="picker-desc" wx:if="{{profile.push_time === item}}">当前选择</text>
+      </view>
+      <text class="picker-check" wx:if="{{profile.push_time === item}}">✓</text>
+    </view>
+  </view>
+
+  <!-- 打卡提醒授权引导弹窗 -->
+  <view class="mask {{showAuthDialog ? 'show' : ''}}" bindtap="closeAuthDialog"></view>
+  <view class="auth-dialog {{showAuthDialog ? 'show' : ''}}">
+    <image class="auth-dialog-bell" src="/images/icons/bell.svg"/>
+    <text class="auth-dialog-title">开启记录提醒</text>
+    <text class="auth-dialog-desc">每天 21:00 微信推送提醒，帮你坚持记录症状变化。</text>
+    <view class="auth-dialog-btn-primary" bindtap="onAuthBtnTap">
+      <text>去授权</text>
+    </view>
+    <view class="auth-dialog-btn-cancel" bindtap="closeAuthDialog">
+      <text>暂不开启</text>
+    </view>
+  </view>
+</view>

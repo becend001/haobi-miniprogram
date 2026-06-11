@@ -1,0 +1,95 @@
+<view class="page">
+  <!-- 成功图标 -->
+  <view class="success-icon-wrap">
+    <image class="success-icon-svg" src="/images/icons/check-circle.svg"/>
+  </view>
+  <text class="success-title">已记录</text>
+
+  <!-- 连续打卡天数 -->
+  <view class="streak-badge" wx:if="{{streak > 1}}">
+    <text class="streak-num">{{streak}}</text>
+    <text class="streak-label">天连续记录</text>
+  </view>
+
+  <!-- 本次记录摘要 -->
+  <text class="summary">{{severity}} · {{symptoms}}</text>
+
+  <!-- 用药标记 -->
+  <view class="med-tag" wx:if="{{medicated}}">
+    <image class="med-tag-icon" src="/images/icons/pill.svg"/>
+    <text>今日已用药</text>
+  </view>
+
+  <!-- 活动场景 -->
+  <view class="med-tag scene-tag" wx:if="{{scene}}">
+    <text class="scene-tag-icon">{{sceneIcon}}</text>
+    <text>{{sceneLabel}}</text>
+  </view>
+
+  <!-- 个性化建议 -->
+  <view class="advice-card" wx:if="{{advice}}">
+    <view class="advice-label-row">
+      <image class="advice-icon" src="/images/icons/lightbulb.svg"/>
+      <text class="advice-label">小反馈</text>
+    </view>
+    <text class="advice-text">{{advice}}</text>
+  </view>
+
+  <!-- 备注 -->
+  <view class="note-card" wx:if="{{note}}">
+    <text class="note-label">备注：</text>
+    <text class="note-text">{{note}}</text>
+  </view>
+
+  <!-- 花粉环境信息 -->
+  <view class="env-card" wx:if="{{pollenLevel}}">
+    <view class="env-row">
+      <image class="env-row-icon" src="/images/icons/location.svg"/>
+      <text>{{city}}</text>
+    </view>
+    <view class="env-row">
+      <image class="env-row-icon" src="/images/icons/pollen.svg"/>
+      <text>当前花粉：{{pollenLevel}}</text>
+    </view>
+  </view>
+
+  <!-- 小洞察 -->
+  <view class="insight-card" wx:if="{{insight}}">
+    <view class="insight-label-row">
+      <image class="insight-icon" src="/images/icons/lightbulb.svg"/>
+      <text class="insight-label">小洞察</text>
+    </view>
+    <text class="insight-text">{{insight}}</text>
+  </view>
+
+  <!-- 本月进度 -->
+  <view class="progress-section">
+    <view class="progress-title-row">
+      <image class="progress-icon" src="/images/icons/chart.svg"/>
+      <text class="progress-text">本月已记录 {{monthCheckins}} 天</text>
+    </view>
+    <view class="progress-bar-bg">
+      <view class="progress-bar-fill" style="width: {{monthProgress}}%;"></view>
+    </view>
+  </view>
+
+  <!-- 订阅提醒引导 -->
+  <view class="subscribe-card" wx:if="{{showSubscribe}}">
+    <view class="subscribe-close" bindtap="onCloseSubscribe">
+      <image class="subscribe-close-icon" src="/images/icons/close.png"/>
+    </view>
+    <view class="subscribe-body">
+      <image class="subscribe-bell" src="/images/icons/bell.svg"/>
+      <text class="subscribe-title">明天还想记录？</text>
+      <text class="subscribe-desc">开启提醒，每天 21:00 提醒你记录</text>
+    </view>
+    <view class="subscribe-btn hover-opacity" bindtap="onSubscribeTap">
+      <text>开启提醒</text>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <view class="back-btn hover-opacity" bindtap="goBack">
+    <text>返回</text>
+  </view>
+</view>

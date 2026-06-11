@@ -1,0 +1,69 @@
+<view class="page">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <image class="search-icon" src="/images/icons/search.svg"/>
+    <input
+      class="search-input"
+      placeholder="输入城市名称..."
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      focus="true"
+    />
+  </view>
+
+  <!-- 搜索结果 -->
+  <view wx:if="{{isSearching}}" class="search-results">
+    <view wx:if="{{searchResults.length === 0}}" class="no-result">
+      <text>未找到匹配的城市</text>
+    </view>
+    <view
+      wx:for="{{searchResults}}"
+      wx:key="code"
+      class="city-item"
+      data-city="{{item.name}}"
+      data-code="{{item.code}}"
+      bindtap="selectCity"
+    >
+      <text class="city-name">{{item.name}}</text>
+      <text class="city-region">{{item.region}}</text>
+    </view>
+  </view>
+
+  <!-- 非搜索状态：热门城市 + 区域列表 -->
+  <view wx:else class="browse-mode">
+    <!-- 热门城市 -->
+    <view class="section">
+      <text class="section-title">热门城市</text>
+      <view class="hot-grid">
+        <view
+          wx:for="{{hotCities}}"
+          wx:key="code"
+          class="hot-tag hover-opacity"
+          data-city="{{item.name}}"
+          data-code="{{item.code}}"
+          bindtap="selectCity"
+        >
+          {{item.name}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 按区域浏览 -->
+    <view class="section" wx:for="{{regionGroups}}" wx:key="region" wx:for-item="group">
+      <text class="section-title">{{group.region}}</text>
+      <view class="city-list">
+        <view
+          wx:for="{{group.cities}}"
+          wx:key="code"
+          wx:for-item="city"
+          class="city-item hover-opacity"
+          data-city="{{city.name}}"
+          data-code="{{city.code}}"
+          bindtap="selectCity"
+        >
+          <text class="city-name">{{city.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

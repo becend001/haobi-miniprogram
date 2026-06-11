@@ -1,0 +1,257 @@
+<view class="page">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-title-row">
+      <image class="nav-icon" src="/images/icons/clipboard.svg"/>
+      <text class="nav-title">症状记录</text>
+    </view>
+    <text class="nav-right hover-opacity" bindtap="goHistory">历史</text>
+  </view>
+
+  <!-- 状态C：今日已打卡，显示已记录信息 -->
+  <view wx:if="{{todayChecked && !editing}}" class="checked-state">
+    <view class="checked-header">
+      <image class="checked-icon-svg" src="/images/icons/check-circle.svg"/>
+      <text class="checked-title">今日已记录</text>
+    </view>
+
+    <!-- 今日状态卡片 -->
+    <view class="record-summary">
+      <view class="summary-header">
+        <text class="summary-header-title">今日状态</text>
+      </view>
+      <view class="summary-tags-row" wx:if="{{todayRecord.tags.length > 0}}">
+        <text class="summary-label">症状：</text>
+        <view class="summary-tags">
+          <view
+            wx:for="{{todayRecord.tags}}"
+            wx:key="*this"
+            class="summary-tag-item"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">整体状态：</text>
+        <text class="summary-value">{{severityTexts[todayRecord.severity]}}</text>
+      </view>
+      <view class="summary-row" wx:if="{{scene}}">
+        <text class="summary-label">场景：</text>
+        <text class="summary-value" wx:for="{{sceneList}}" wx:key="value" wx:if="{{item.value === scene}}">{{item.icon}} {{item.label}}</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">记录时间：</text>
+        <text class="summary-value">{{todayRecord.time}}</text>
+      </view>
+      <view class="summary-row" wx:if="{{todayRecord.auto_context && todayRecord.auto_context.pollen_level_text}}">
+        <text class="summary-label">当时花粉：</text>
+        <text class="summary-value pollen-highlight">{{todayRecord.auto_context.pollen_level_text}}</text>
+      </view>
+      <view class="summary-row" wx:if="{{todayRecord.note}}">
+        <text class="summary-label">备注：</text>
+        <text class="summary-value">{{todayRecord.note}}</text>
+      </view>
+    </view>
+
+    <!-- 更新按钮 -->
+    <view class="update-btn hover-opacity" bindtap="startEdit">
+      <text>更新今日记录</text>
+    </view>
+
+    <!-- 小洞察 -->
+    <view class="insight-card" wx:if="{{insight}}">
+      <view class="insight-label-row">
+        <image class="insight-icon" src="/images/icons/lightbulb.svg"/>
+        <text class="insight-label">小洞察</text>
+      </view>
+      <text class="insight-text">{{insight}}</text>
+    </view>
+  </view>
+
+  <!-- 状态A/B：今日未打卡 或 正在编辑 -->
+  <view wx:else class="checkin-form">
+    <!-- 引导文案 -->
+    <text class="guide-text">{{editing ? '更新今日记录' : '今天鼻子怎么样？'}}</text>
+
+    <!-- 四个表情卡片 -->
+    <view class="severity-grid">
+      <view
+        class="severity-card {{selectedSeverity === 0 ? 'selected' : ''}}"
+        bindtap="selectSeverity"
+        data-severity="0"
+      >
+        <image class="severity-icon" src="/images/icons/face-happy.svg"/>
+        <text class="label">正常</text>
+      </view>
+      <view
+        class="severity-card {{selectedSeverity === 1 ? 'selected' : ''}}"
+        bindtap="selectSeverity"
+        data-severity="1"
+      >
+        <image class="severity-icon" src="/images/icons/face-neutral.svg"/>
+        <text class="label">轻微</text>
+      </view>
+      <view
+        class="severity-card {{selectedSeverity === 2 ? 'selected' : ''}}"
+        bindtap="selectSeverity"
+        data-severity="2"
+      >
+        <image class="severity-icon" src="/images/icons/face-sad.svg"/>
+        <text class="label">中度</text>
+      </view>
+      <view
+        class="severity-card {{selectedSeverity === 3 ? 'selected' : ''}}"
+        bindtap="selectSeverity"
+        data-severity="3"
+      >
+        <image class="severity-icon" src="/images/icons/face-pain.svg"/>
+        <text class="label">严重</text>
+      </view>
+    </view>
+
+    <!-- 详情选择区（选了 severity 后展开） -->
+    <view class="body-section {{showBody ? 'show' : 'hide'}}">
+
+      <!-- severity > 0: 展示症状标签 + 场景 -->
+      <block wx:if="{{selectedSeverity > 0}}">
+        <!-- 症状标签 -->
+        <view class="tags-section">
+          <text class="section-sub-title">具体症状（可选）</text>
+          <view class="tags-grid">
+            <view
+              wx:for="{{tagList}}"
+              wx:key="*this"
+              class="tag-item {{selectedTagsMap[item] ? 'tag-active' : ''}}"
+              bindtap="toggleTag"
+              data-tag="{{item}}"
+            >
+              {{item}}
+            </view>
+          </view>
+        </view>
+
+        <!-- 主要活动场景 -->
+        <view class="scene-section">
+          <text class="section-sub-title">主要活动场景（可选）</text>
+          <view class="scene-grid">
+            <view
+              wx:for="{{sceneList}}"
+              wx:key="value"
+              class="scene-item {{scene === item.value ? 'scene-active' : ''}}"
+              bindtap="selectScene"
+              data-value="{{item.value}}"
+            >
+              <text class="scene-icon">{{item.icon}}</text>
+              <text class="scene-label">{{item.label}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- severity = 0: 正常状态 -->
+      <block wx:else>
+        <text class="section-question normal-message">今天状态不错，继续保持！</text>
+      </block>
+
+      <!-- 常见诱因（所有 severity 可见） -->
+      <view class="trigger-section">
+        <text class="section-sub-title">常见诱因（可选）</text>
+        <view class="tags-grid">
+          <view
+            wx:for="{{triggerList}}"
+            wx:key="*this"
+            class="tag-item {{triggerMap[item] ? 'tag-active' : ''}}"
+            bindtap="toggleTrigger"
+            data-trigger="{{item}}"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 用药记录 + 备注（所有 severity 可见） -->
+      <view class="medication-card {{medicated ? 'med-active' : ''}}" bindtap="toggleMedication">
+        <view class="med-left">
+          <image class="med-icon" src="/images/icons/pill.svg"/>
+          <view class="med-info">
+            <text class="med-title">今日用药记录</text>
+            <text class="med-sub">{{medicated ? '已记录用药' : '是否服用了抗过敏药物'}}</text>
+          </view>
+        </view>
+        <view class="med-switch">
+          <view class="switch-track {{medicated ? 'switch-on' : ''}}">
+            <view class="switch-thumb {{medicated ? 'thumb-on' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="med-note-section" wx:if="{{medicated}}">
+        <textarea
+          class="med-note-input"
+          value="{{medicationNote}}"
+          placeholder="记录用药名称、剂量等（如：氯雷他定 1片）"
+          placeholder-class="notes-placeholder"
+          maxlength="100"
+          bindinput="onMedNoteInput"
+          adjust-position="{{false}}"
+        />
+      </view>
+
+      <!-- 自由备注（所有 severity 都显示）-->
+      <view class="notes-section">
+        <text class="section-sub-title">补充记录（可选）</text>
+        <textarea
+          class="notes-input"
+          value="{{note}}"
+          placeholder="还有什么想记录的？触发因素、天气变化等..."
+          placeholder-class="notes-placeholder"
+          maxlength="200"
+          bindinput="onNoteInput"
+          adjust-position="{{false}}"
+        />
+      </view>
+
+      <!-- 完成按钮 -->
+      <view class="submit-btn hover-opacity {{submitting ? 'loading' : ''}}" bindtap="submitCheckin">
+        <text>{{submitting ? '提交中...' : '完成记录'}}</text>
+        <image wx:if="{{!submitting}}" class="submit-check-icon" src="/images/icons/check-circle.svg"/>
+      </view>
+
+      <!-- 取消编辑按钮 -->
+      <view class="cancel-btn hover-opacity" wx:if="{{editing}}" bindtap="cancelEdit">
+        <text>取消</text>
+      </view>
+
+      <!-- 辅助说明 -->
+      <text class="helper-text">选择今天的感受程度，记录症状帮你发现更多规律</text>
+    </view>
+  </view>
+
+  <!-- ========== 以下区域在所有状态下都可见 ========== -->
+
+  <!-- 环境概览卡片 -->
+  <view class="env-overview">
+    <view class="env-overview-header">
+      <image class="env-overview-header-icon" src="/images/icons/location.svg"/>
+      <text class="env-overview-header-title">环境概览</text>
+    </view>
+    <view class="env-overview-row" wx:if="{{pollenInfo}}">
+      <image class="env-row-icon" src="/images/icons/location.svg"/>
+      <text>{{pollenInfo.city || ''}} 当前花粉：{{pollenInfo.pollen_level_text}}</text>
+    </view>
+    <view class="env-overview-row no-data" wx:if="{{!pollenInfo}}">
+      <text>暂无花粉环境数据</text>
+    </view>
+    <view class="env-overview-divider"></view>
+    <view class="env-overview-progress">
+      <view class="progress-title-row">
+        <image class="progress-icon" src="/images/icons/chart.svg"/>
+        <text class="progress-text">本月已记录 {{monthCheckins}} 天</text>
+      </view>
+      <view class="progress-bar-bg">
+        <view class="progress-bar-fill" style="width: {{monthProgress}}%;"></view>
+      </view>
+    </view>
+  </view>
+</view>

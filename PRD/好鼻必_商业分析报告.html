@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好鼻必 · 商业分析与变现路径报告</title>
+<style>
+  :root {
+    --primary: #2DB5A5;
+    --primary-light: #E6F7F5;
+    --primary-dark: #1A8F82;
+    --accent: #F4A835;
+    --accent-light: #FEF3DC;
+    --danger: #E74C3C;
+    --danger-light: #FDEDEC;
+    --success: #27AE60;
+    --success-light: #EAFAF1;
+    --neutral: #6C7A89;
+    --text-main: #2C3E50;
+    --text-sub: #566573;
+    --text-hint: #95A5A6;
+    --bg-page: #F0F4F8;
+    --bg-card: #FFFFFF;
+    --border: #E0E6EC;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(44,62,80,0.08);
+    --shadow-hover: 0 6px 24px rgba(44,62,80,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ======== Header ======== */
+  .report-header {
+    background: linear-gradient(135deg, #1A8F82 0%, #2DB5A5 50%, #4ECDC4 100%);
+    color: white;
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .report-header::after {
+    content: '';
+    position: absolute; bottom: -40px; right: 100px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .header-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .header-subtitle {
+    font-size: 15px;
+    opacity: 0.85;
+    margin-bottom: 28px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .header-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .header-meta-item .dot {
+    width: 8px; height: 8px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+  }
+
+  /* ======== Layout ======== */
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  /* ======== Section ======== */
+  .section {
+    margin-bottom: 40px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .section-num {
+    width: 32px; height: 32px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--text-hint);
+    margin-left: auto;
+  }
+
+  /* ======== Card ======== */
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+
+  /* ======== Grid ======== */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 700px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* ======== Status Cards ======== */
+  .status-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    border-top: 4px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .status-card.green { border-top-color: var(--success); }
+  .status-card.yellow { border-top-color: var(--accent); }
+  .status-card.red { border-top-color: var(--danger); }
+  .status-card.blue { border-top-color: #3498DB; }
+  .status-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .status-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-hint);
+    margin-bottom: 6px;
+  }
+  .status-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+  .status-desc {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+  .status-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .tag-green { background: var(--success-light); color: var(--success); }
+  .tag-yellow { background: var(--accent-light); color: #C07800; }
+  .tag-red { background: var(--danger-light); color: var(--danger); }
+  .tag-blue { background: #EBF5FB; color: #2980B9; }
+  .tag-gray { background: #F2F3F4; color: var(--neutral); }
+  .tag-teal { background: var(--primary-light); color: var(--primary-dark); }
+
+  /* ======== SWOT ======== */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .swot-cell {
+    padding: 20px 22px;
+    background: var(--bg-card);
+  }
+  .swot-cell.s { border-left: 4px solid var(--success); }
+  .swot-cell.w { border-left: 4px solid var(--danger); }
+  .swot-cell.o { border-left: 4px solid var(--accent); }
+  .swot-cell.t { border-left: 4px solid var(--neutral); }
+  .swot-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .swot-cell.s .swot-label { color: var(--success); }
+  .swot-cell.w .swot-label { color: var(--danger); }
+  .swot-cell.o .swot-label { color: #C07800; }
+  .swot-cell.t .swot-label { color: var(--neutral); }
+  .swot-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+  .swot-item::before {
+    content: '▸';
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ======== Revenue Path ======== */
+  .revenue-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--primary);
+    transition: box-shadow 0.2s;
+    position: relative;
+  }
+  .revenue-card:hover { box-shadow: var(--shadow-hover); }
+  .revenue-card.priority-p0 { border-left-color: var(--danger); }
+  .revenue-card.priority-p1 { border-left-color: var(--accent); }
+  .revenue-card.priority-p2 { border-left-color: var(--primary); }
+  .revenue-card.priority-p3 { border-left-color: var(--neutral); }
+  .revenue-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .revenue-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .revenue-subtitle {
+    font-size: 13px;
+    color: var(--text-sub);
+    margin-top: 3px;
+  }
+  .revenue-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .revenue-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .revenue-metric {
+    background: var(--bg-page);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .revenue-metric-label {
+    font-size: 11px;
+    color: var(--text-hint);
+    margin-bottom: 4px;
+  }
+  .revenue-metric-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .revenue-steps {
+    margin-top: 14px;
+    padding-left: 0;
+  }
+  .revenue-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+  .step-num {
+    width: 20px; height: 20px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .priority-p0 .step-num { background: var(--danger); }
+  .priority-p1 .step-num { background: var(--accent); }
+  .priority-p2 .step-num { background: var(--primary); }
+  .priority-p3 .step-num { background: var(--neutral); }
+
+  /* ======== Timeline ======== */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 10px; bottom: 10px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary), var(--accent));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -23px;
+    top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+  .timeline-item:nth-child(2) .timeline-dot { background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .timeline-item:nth-child(3) .timeline-dot { background: var(--success); box-shadow: 0 0 0 2px var(--success); }
+  .timeline-item:nth-child(4) .timeline-dot { background: var(--neutral); box-shadow: 0 0 0 2px var(--neutral); }
+  .timeline-period {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-hint);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .timeline-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 8px;
+  }
+  .timeline-content {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.65;
+  }
+  .timeline-tasks {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .timeline-task {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  /* ======== Table ======== */
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .styled-table thead tr {
+    background: var(--primary);
+    color: white;
+  }
+  .styled-table thead th {
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+  .styled-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .styled-table tbody tr:hover { background: var(--primary-light); }
+  .styled-table tbody tr:last-child { border-bottom: none; }
+  .styled-table td {
+    padding: 11px 14px;
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--text-sub);
+  }
+  .styled-table td:first-child {
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  /* ======== Alert ======== */
+  .alert {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert.warning { background: var(--accent-light); border: 1px solid #F4A835; color: #7D5A00; }
+  .alert.info { background: var(--primary-light); border: 1px solid var(--primary); color: var(--primary-dark); }
+  .alert.success { background: var(--success-light); border: 1px solid var(--success); color: #1A7A40; }
+  .alert.danger { background: var(--danger-light); border: 1px solid var(--danger); color: #B03A2E; }
+
+  /* ======== KPI ======== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 700px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+  .kpi-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 16px;
+    text-align: center;
+    border-bottom: 3px solid var(--border);
+  }
+  .kpi-card.teal { border-bottom-color: var(--primary); }
+  .kpi-card.yellow { border-bottom-color: var(--accent); }
+  .kpi-card.green { border-bottom-color: var(--success); }
+  .kpi-card.red { border-bottom-color: var(--danger); }
+  .kpi-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    line-height: 1.1;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--text-hint);
+    font-weight: 500;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-top: 4px;
+  }
+
+  /* ======== Priority flag ======== */
+  .priority-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .pf-p0 { background: #FDEDEC; color: var(--danger); }
+  .pf-p1 { background: var(--accent-light); color: #9A6000; }
+  .pf-p2 { background: var(--primary-light); color: var(--primary-dark); }
+  .pf-p3 { background: #F2F3F4; color: var(--neutral); }
+
+  /* ======== Divider ======== */
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 28px 0;
+  }
+
+  /* ======== Action list ======== */
+  .action-list { list-style: none; }
+  .action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .action-item:last-child { border-bottom: none; }
+  .action-check {
+    width: 20px; height: 20px;
+    background: var(--primary-light);
+    border: 2px solid var(--primary);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .action-text { color: var(--text-sub); }
+  .action-text strong { color: var(--text-main); }
+
+  /* ======== Insight box ======== */
+  .insight-box {
+    background: linear-gradient(135deg, #1A8F82, #2DB5A5);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    color: white;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .insight-box::after {
+    content: '"';
+    position: absolute;
+    right: 20px; top: -10px;
+    font-size: 100px;
+    opacity: 0.1;
+    font-family: Georgia, serif;
+  }
+  .insight-box .quote {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.65;
+    position: relative;
+  }
+  .insight-box .source {
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 10px;
+  }
+
+  /* ======== Competitive matrix ======== */
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .matrix-table th {
+    background: #2C3E50;
+    color: white;
+    padding: 10px 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .matrix-table th:first-child { text-align: left; }
+  .matrix-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-sub);
+  }
+  .matrix-table td:first-child { text-align: left; font-weight: 600; color: var(--text-main); }
+  .matrix-table tr:hover td { background: var(--primary-light); }
+  .matrix-table tr:last-child td { border-bottom: none; }
+  .dot-yes { color: var(--success); font-size: 16px; }
+  .dot-no { color: var(--danger); font-size: 16px; }
+  .dot-partial { color: var(--accent); font-size: 16px; }
+
+  /* ======== Footer ======== */
+  .report-footer {
+    background: #2C3E50;
+    color: rgba(255,255,255,0.6);
+    padding: 24px 40px;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+  }
+  .report-footer strong { color: rgba(255,255,255,0.9); }
+
+  /* ======== Summary bar ======== */
+  .summary-bar {
+    background: linear-gradient(135deg, #2C3E50, #34495E);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .summary-bar .label {
+    font-size: 12px;
+    opacity: 0.65;
+    margin-bottom: 2px;
+  }
+  .summary-bar .value {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .summary-divider {
+    width: 1px; height: 36px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* ======== Progress bar ======== */
+  .progress-bar-wrap { margin-bottom: 10px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--bg-page);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--primary);
+  }
+
+  p.body-text {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+  strong { color: var(--text-main); }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<div class="report-header">
+  <div class="header-badge">STRATEGIC ANALYSIS REPORT</div>
+  <div class="header-title">好鼻必 · 商业分析与变现路径报告</div>
+  <div class="header-subtitle">基于 MVP PRD v1.0 · 面向2人团队 · 小程序+公众号+视频号全渠道整合策略</div>
+  <div class="header-meta">
+    <div class="header-meta-item"><span class="dot"></span> 报告日期：2026年6月3日</div>
+    <div class="header-meta-item"><span class="dot"></span> 产品形态：微信小程序 + 公众号 + 视频号</div>
+    <div class="header-meta-item"><span class="dot"></span> 运营团队：2人</div>
+    <div class="header-meta-item"><span class="dot"></span> 目标人群：过敏性鼻炎患者（1.6亿+）</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ TL;DR ============ -->
+  <div class="insight-box">
+    <div class="quote">
+      核心判断：好鼻必具备清晰的垂直定位和真实用户需求，但商业化模式尚未建立。当前2人团队的最优路径是<strong style="color:white;">内容驱动+工具留存+私域变现</strong>三角模型——公众号负责获客、小程序负责留存、私域社群负责变现。在小程序上线前，应优先把公众号粉丝导入私域，形成"精准用户池"，再以知识付费和精选选品切入商业化，预计6-9个月内实现月均5000-15000元收入的冷启动目标。
+    </div>
+    <div class="source">— 综合产品PRD、运营现状及市场格局的核心结论</div>
+  </div>
+
+  <!-- ============ 第一节：现状诊断 ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">现状诊断 — 盘点你手里的牌</div>
+    </div>
+
+    <div class="grid-4">
+      <div class="status-card green">
+        <div class="status-icon">📱</div>
+        <div class="status-tag tag-green">核心资产</div>
+        <div class="status-value">微信小程序</div>
+        <div class="status-desc">开发完成，功能完整（花粉查询、症状打卡、就诊报告、推送），未上线，上线门槛低，是最大的待激活资产</div>
+      </div>
+      <div class="status-card green">
+        <div class="status-icon">📰</div>
+        <div class="status-tag tag-green">活跃运营</div>
+        <div class="status-value">公众号「好鼻必」</div>
+        <div class="status-desc">已持续发布80+篇文章，有稳定内容产出节奏，是当前获客和品牌认知的核心渠道</div>
+      </div>
+      <div class="status-card yellow">
+        <div class="status-icon">🎬</div>
+        <div class="status-tag tag-yellow">暂停观望</div>
+        <div class="status-value">视频号</div>
+        <div class="status-desc">已申请，发了几个效果不好，已暂停。原因待诊断（内容形式/账号冷启动/选题方向），暂时不是重点</div>
+      </div>
+      <div class="status-card red">
+        <div class="status-icon">💰</div>
+        <div class="status-tag tag-red">空白待建</div>
+        <div class="status-value">商业变现</div>
+        <div class="status-desc">目前无商业收入，无付费产品，无私域社群，无变现路径，这也是本次分析的核心任务</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">🔍 关键约束与机会窗口</div>
+      <div class="grid-2">
+        <div>
+          <div class="alert warning">
+            <span class="alert-icon">⚠️</span>
+            <div>
+              <strong>约束一：2人团队，精力极度有限</strong><br>
+              内容生产 + 产品运营 + 商业化三线并行不现实。必须有明确的优先级排序，杜绝摊大饼。
+            </div>
+          </div>
+          <div class="alert warning">
+            <span class="alert-icon">⚠️</span>
+            <div>
+              <strong>约束二：无资金投放预算</strong><br>
+              冷启动期无法靠付费广告快速获客，只能依赖内容自然传播和微信生态内的裂变。
+            </div>
+          </div>
+          <div class="alert warning">
+            <span class="alert-icon">⚠️</span>
+            <div>
+              <strong>约束三：小程序尚未上线</strong><br>
+              核心工具产品未面向用户验证，商业化建立在未验证的产品体验之上，存在执行风险。
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="alert success">
+            <span class="alert-icon">✅</span>
+            <div>
+              <strong>机会一：垂直赛道护城河天然宽</strong><br>
+              过敏性鼻炎患者1.6亿+，花粉查询+症状打卡无直接竞品，切入点清晰，用户留存动机强。
+            </div>
+          </div>
+          <div class="alert success">
+            <span class="alert-icon">✅</span>
+            <div>
+              <strong>机会二：季节性峰值流量可预期</strong><br>
+              春季（3-5月）和秋季（8-10月）为花粉高发期，流量自然涌入，符合小程序定位。
+            </div>
+          </div>
+          <div class="alert success">
+            <span class="alert-icon">✅</span>
+            <div>
+              <strong>机会三：已有内容积累，专业信任感建立</strong><br>
+              80+篇科普文章已建立"专业科普号"认知，为付费产品的推出奠定了信任基础。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ 第二节：SWOT ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">SWOT 分析 — 知己知彼</div>
+    </div>
+
+    <div class="swot-grid">
+      <div class="swot-cell s">
+        <div class="swot-label">💪 Strengths · 优势</div>
+        <div class="swot-item">垂直专注：深耕过敏性鼻炎单一赛道，内容积累80+篇，专业认知度高</div>
+        <div class="swot-item">工具门槛：花粉数据+症状打卡+就诊报告，功能闭环已完整，开发成本已沉淀</div>
+        <div class="swot-item">微信生态：公众号+小程序+视频号三位一体，天然低获客成本的私域场</div>
+        <div class="swot-item">数据护城河：长期打卡用户的个人健康数据，具有唯一性和黏性，难被替代</div>
+        <div class="swot-item">花粉数据接口：已接入53城权威花粉数据，是用户每日使用的高频场景</div>
+      </div>
+      <div class="swot-cell w">
+        <div class="swot-label">😰 Weaknesses · 劣势</div>
+        <div class="swot-item">团队极小：2人运营无法支撑内容+运营+商业化同时高强度推进</div>
+        <div class="swot-item">商业化白纸：无付费产品、无私域社群、无变现路径，从零起步</div>
+        <div class="swot-item">季节性局限：花粉高峰期只有4-6个月，非季节期用户活跃度低</div>
+        <div class="swot-item">小程序未上线：产品体验尚未被市场验证，存在产品假设未被验证的风险</div>
+        <div class="swot-item">视频内容失败：视频号效果不好，说明内容形式和制作能力有待优化</div>
+      </div>
+      <div class="swot-cell o">
+        <div class="swot-label">🌟 Opportunities · 机会</div>
+        <div class="swot-item">蓝海市场：国内过敏性鼻炎垂直工具应用极少，竞争格局尚未形成</div>
+        <div class="swot-item">AI辅助降本：生成式AI大幅降低内容创作成本，2人团队可产出10人规模的内容</div>
+        <div class="swot-item">新兴变现路径：知识付费、数字健康、轻问诊等赛道已被用户教育，付费意愿存在</div>
+        <div class="swot-item">花粉季倒计时：2026年秋季花粉季（8月）正好是小程序目标上线时间，节奏契合</div>
+        <div class="swot-item">医疗机构合作空白：国内尚无以患者自管数据为核心的耳鼻喉科患教平台</div>
+      </div>
+      <div class="swot-cell t">
+        <div class="swot-label">💀 Threats · 威胁</div>
+        <div class="swot-item">大厂降维打击：丁香医生、春雨医生等平台一旦发力花粉场景，资源悬殊</div>
+        <div class="swot-item">微信政策风险：小程序审核、公众号内容合规（医疗健康类）限制收紧</div>
+        <div class="swot-item">用户免费心智：免费工具用户转付费比例普遍较低，需要明确的付费价值点</div>
+        <div class="swot-item">数据源依赖：依赖中国天气网花粉API，若接口变动影响核心功能</div>
+        <div class="swot-item">团队留存风险：2人团队若有人员变动，运营可能停滞</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ 第三节：竞品分析 ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">竞品格局 — 市场空白在哪里</div>
+    </div>
+
+    <p class="body-text">目前国内过敏性鼻炎垂直工具市场处于<strong>碎片化、低专注度</strong>状态。主要健康平台以问诊导流为主，缺乏面向患者的日常管理工具，好鼻必所在的「环境感知+自我管理」细分赛道基本空白。</p>
+
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th style="width:140px;">产品/平台</th>
+          <th>花粉查询</th>
+          <th>症状打卡</th>
+          <th>就诊报告</th>
+          <th>垂直科普</th>
+          <th>私域社群</th>
+          <th>变现模式</th>
+          <th>微信生态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#E6F7F5;">
+          <td>🌿 好鼻必（本品）</td>
+          <td><span class="dot-yes">●</span> 53城</td>
+          <td><span class="dot-yes">●</span> 完整</td>
+          <td><span class="dot-yes">●</span> 完整</td>
+          <td><span class="dot-yes">●</span> 80+篇</td>
+          <td><span class="dot-no">○</span> 空白</td>
+          <td><span class="dot-no">○</span> 空白</td>
+          <td><span class="dot-yes">●</span> 深度整合</td>
+        </tr>
+        <tr>
+          <td>🏥 丁香医生</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-partial">◐</span> 泛健康</td>
+          <td><span class="dot-yes">●</span> 有</td>
+          <td><span class="dot-yes">●</span> 问诊+药品</td>
+          <td><span class="dot-partial">◐</span> 部分</td>
+        </tr>
+        <tr>
+          <td>🌤️ 墨迹天气</td>
+          <td><span class="dot-partial">◐</span> 部分城市</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-yes">●</span> 广告</td>
+          <td><span class="dot-no">○</span> 无</td>
+        </tr>
+        <tr>
+          <td>📱 中国天气APP</td>
+          <td><span class="dot-yes">●</span> 官方数据</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-yes">●</span> 广告</td>
+          <td><span class="dot-no">○</span> 无</td>
+        </tr>
+        <tr>
+          <td>🌿 过敏性鼻炎公众号（泛）</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-partial">◐</span> 零散</td>
+          <td><span class="dot-no">○</span> 无</td>
+          <td><span class="dot-partial">◐</span> 带货</td>
+          <td><span class="dot-yes">●</span> 公众号</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert info" style="margin-top:14px;">
+      <span class="alert-icon">💡</span>
+      <div>
+        <strong>市场空白结论</strong>：在微信生态内，「花粉实时查询 + 个人症状管理 + 垂直科普内容」三合一的专注型产品，目前市场空白。好鼻必的竞争优势不是"功能最多"，而是"最懂鼻炎患者的日常"。商业化路径要紧扣这个差异化点出发。
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ 第四节：目标用户画像 ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">用户画像 — 谁会为什么掏钱</div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:#E6F7F5;">🎯</span> 核心用户：自管理患者</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>占比估算</span><span style="font-weight:700;color:var(--primary)">45%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:45%;background:var(--primary);"></div></div>
+        </div>
+        <p class="body-text" style="font-size:12px;">20-40岁、有工作、有意识管理健康，愿意坚持打卡，对"了解自己过敏规律"有强烈需求。<strong>付费意愿高</strong>，是主要变现对象。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;">
+          <span class="status-tag tag-teal">知识付费潜力用户</span>
+          <span class="status-tag tag-teal">私域核心会员</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:#FEF3DC;">👨‍👩‍👧</span> 家长用户：儿童过敏管理</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>占比估算</span><span style="font-weight:700;color:var(--accent)">30%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:30%;background:var(--accent);"></div></div>
+        </div>
+        <p class="body-text" style="font-size:12px;">30-45岁父母，为孩子管理过敏症状，焦虑程度高，愿意投入资源，对权威科普内容高度信任。<strong>对精选商品接受度最高</strong>。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;">
+          <span class="status-tag tag-yellow">精选商品购买力强</span>
+          <span class="status-tag tag-yellow">口碑传播力强</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:#FDEDEC;">📋</span> 就诊用户：辅助医疗型</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>占比估算</span><span style="font-weight:700;color:var(--danger)">25%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:25%;background:var(--danger);"></div></div>
+        </div>
+        <p class="body-text" style="font-size:12px;">已确诊、正在接受脱敏治疗或药物管理，需要精准的症状记录辅助就诊。<strong>就诊报告功能是核心需求</strong>，潜在B端合作入口。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;">
+          <span class="status-tag tag-gray">B端合作切入口</span>
+          <span class="status-tag tag-gray">精准科普受众</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert info" style="margin-top:4px;">
+      <span class="alert-icon">💡</span>
+      <div><strong>变现核心判断</strong>：家长用户 × 儿童鼻炎场景 是最容易启动商业化的群体，购买力强、焦虑驱动、口碑传播广；自管理患者是知识付费和会员制的主力；就诊用户是B端医疗机构合作的切入口。三类用户对应不同变现路径，需分层运营。</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ 第五节：商业变现路径 ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title">商业变现路径 — 完整的钱从哪里来</div>
+      <div class="section-desc">按优先级排序，P0 = 立即启动</div>
+    </div>
+
+    <div class="alert danger">
+      <span class="alert-icon">🔴</span>
+      <div><strong>总体策略原则</strong>：2人团队严禁同时推进3条以上变现路径。必须"打穿一个"再开下一个。建议顺序是：私域社群变现 → 精选电商 → 知识付费 → B端合作。每条路径打通后再叠加，不要一开始就铺全。</div>
+    </div>
+
+    <!-- P0 -->
+    <div class="revenue-card priority-p0">
+      <div class="revenue-header">
+        <div>
+          <div class="revenue-title">💬 私域社群 + 精选好物推荐</div>
+          <div class="revenue-subtitle">最快启动商业化的路径，低门槛、高转化、无需产品</div>
+        </div>
+        <div class="revenue-badges">
+          <span class="priority-flag pf-p0">🔴 P0 首选</span>
+          <span class="status-tag tag-green">启动周期：2-4周</span>
+          <span class="status-tag tag-gray">月收入目标：2000-8000元</span>
+        </div>
+      </div>
+      <div class="revenue-body">
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">启动资源要求</div>
+          <div class="revenue-metric-value">极低</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">变现周期</div>
+          <div class="revenue-metric-value">2-4周见收入</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">月收入预期</div>
+          <div class="revenue-metric-value">2000-8000元</div>
+        </div>
+      </div>
+      <div class="revenue-steps">
+        <div class="revenue-step"><div class="step-num">1</div><strong>建立鼻炎患者交流群</strong>（微信群/企业微信），公众号每篇文章末尾引导扫码入群，初期目标300人精准用户</div>
+        <div class="revenue-step"><div class="step-num">2</div><strong>精选「鼻炎患者必备好物」</strong>：N95口罩（3M/霍尼韦尔）、空气净化器滤网、生理盐水洗鼻器、防螨被套——选有京东/淘宝联盟佣金的SKU</div>
+        <div class="revenue-step"><div class="step-num">3</div><strong>内容种草模式</strong>：公众号写"鼻炎患者到底该买哪款净化器"类测评文章，群内分享优惠链接，佣金率通常5-15%</div>
+        <div class="revenue-step"><div class="step-num">4</div><strong>小程序上线后</strong>：在我的页面增加"精选好物"入口，植入联盟链接，形成工具+选品闭环</div>
+      </div>
+      <div class="alert warning" style="margin-top:12px;padding:10px 14px;">
+        <span class="alert-icon">⚠️</span>
+        <div style="font-size:12px;"><strong>合规注意</strong>：公众号推荐商品时需标注"以下为推广内容/含联盟佣金"，避免被读者认为是"软文变假评测"而损失信任。</div>
+      </div>
+    </div>
+
+    <!-- P1 知识付费 -->
+    <div class="revenue-card priority-p1">
+      <div class="revenue-header">
+        <div>
+          <div class="revenue-title">📚 知识付费 — 鼻炎患者自管理课程/手册</div>
+          <div class="revenue-subtitle">利用已有80+篇文章积累，最小成本打包成付费产品</div>
+        </div>
+        <div class="revenue-badges">
+          <span class="priority-flag pf-p1">🟡 P1 第二阶段</span>
+          <span class="status-tag tag-yellow">启动周期：1-2个月</span>
+          <span class="status-tag tag-gray">月收入目标：3000-12000元</span>
+        </div>
+      </div>
+      <div class="revenue-body">
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">内容成本</div>
+          <div class="revenue-metric-value">低（改编已有）</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">变现周期</div>
+          <div class="revenue-metric-value">1-2月见收入</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">单价定位</div>
+          <div class="revenue-metric-value">29-99元/份</div>
+        </div>
+      </div>
+      <div class="revenue-steps">
+        <div class="revenue-step"><div class="step-num">1</div><strong>「鼻炎患者全年管理手册」PDF/小册子</strong>：将8篇"全程管理指南"系列文章深度改编，加入花粉日历、症状自测表、就诊记录模板，定价19-39元，微信小商店/公众号付费阅读</div>
+        <div class="revenue-step"><div class="step-num">2</div><strong>「鼻炎患者环境改造清单」</strong>：按卧室/客厅/办公室/车内分场景，可打印A4清单，定价9.9元，私域引流产品</div>
+        <div class="revenue-step"><div class="step-num">3</div><strong>「年度花粉日历」个性化服务</strong>：根据用户城市+过敏类型，生成个性化花粉高发日历PDF，定价29元，小程序内付费功能点</div>
+        <div class="revenue-step"><div class="step-num">4</div><strong>直播/语音分享</strong>：每月1-2次"鼻炎患者答疑"视频号直播，连接小程序，单次收费9.9-19.9元，或社群付费会员专享</div>
+      </div>
+    </div>
+
+    <!-- P2 小程序会员订阅 -->
+    <div class="revenue-card priority-p2">
+      <div class="revenue-header">
+        <div>
+          <div class="revenue-title">💎 小程序会员订阅制</div>
+          <div class="revenue-subtitle">工具产品的最自然变现路径，但需先验证免费留存数据</div>
+        </div>
+        <div class="revenue-badges">
+          <span class="priority-flag pf-p2">🔵 P2 小程序上线后</span>
+          <span class="status-tag tag-blue">启动周期：小程序上线后3个月</span>
+          <span class="status-tag tag-gray">月收入目标：5000-20000元</span>
+        </div>
+      </div>
+      <div class="revenue-body">
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">定价模型</div>
+          <div class="revenue-metric-value">免费+Pro</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">月费区间</div>
+          <div class="revenue-metric-value">9.9-29.9元/月</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">关键指标</div>
+          <div class="revenue-metric-value">付费率>3%</div>
+        </div>
+      </div>
+      <div class="revenue-steps">
+        <div class="revenue-step"><div class="step-num">1</div><strong>免费功能保留</strong>：花粉查询、基础症状打卡、1个月历史记录 → 永久免费，确保用户规模</div>
+        <div class="revenue-step"><div class="step-num">2</div><strong>Pro功能设计</strong>：就诊报告PDF导出（❗核心付费点）、无限历史记录、个性化花粉预警、伴随症状AI分析、城市花粉预测周报</div>
+        <div class="revenue-step"><div class="step-num">3</div><strong>定价策略</strong>：月卡9.9元 / 年卡59元（相当于月均4.9元），年卡转化重点打，生命周期价值更高</div>
+        <div class="revenue-step"><div class="step-num">4</div><strong>前提条件</strong>：需先验证DAU>1000、次日留存>40%，再开启付费设计，避免空中楼阁</div>
+      </div>
+      <div class="alert info" style="margin-top:12px;padding:10px 14px;">
+        <span class="alert-icon">🔑</span>
+        <div style="font-size:12px;"><strong>关键洞察</strong>：就诊报告功能是最强付费驱动力——用户准备去医院就诊时，有强烈动机将自己的历史症状数据导出给医生看，这是"即时需求"场景，转化率远高于日常功能。建议将就诊报告导出设为Pro核心权益。</div>
+      </div>
+    </div>
+
+    <!-- P2 精选电商 -->
+    <div class="revenue-card priority-p2">
+      <div class="revenue-header">
+        <div>
+          <div class="revenue-title">🛒 精选电商 — 自建「鼻炎患者专区」</div>
+          <div class="revenue-subtitle">从联盟推广升级为自运营选品，提升利润率</div>
+        </div>
+        <div class="revenue-badges">
+          <span class="priority-flag pf-p2">🔵 P2 第三阶段</span>
+          <span class="status-tag tag-blue">启动周期：私域500人后</span>
+          <span class="status-tag tag-gray">月收入目标：5000-30000元</span>
+        </div>
+      </div>
+      <div class="revenue-body">
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">模式</div>
+          <div class="revenue-metric-value">精选代发</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">毛利率</div>
+          <div class="revenue-metric-value">20-40%</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">选品原则</div>
+          <div class="revenue-metric-value">用过才推荐</div>
+        </div>
+      </div>
+      <div class="revenue-steps">
+        <div class="revenue-step"><div class="step-num">1</div><strong>高潜力SKU清单</strong>：洗鼻壶+生理盐水套装、防尘螨床品套件、空净HEPA滤芯、N95口罩（医用级）、脱敏贴片（非处方）</div>
+        <div class="revenue-step"><div class="step-num">2</div><strong>选品策略</strong>：只选亲测有效的产品，每个品类只推一款，通过测评内容建立信任；初期不囤货，用京东联盟/淘宝联盟</div>
+        <div class="revenue-step"><div class="step-num">3</div><strong>升级路径</strong>：当单个SKU月销超过100单后，考虑直接找厂家拿货，利润率从8%提升到25%+</div>
+        <div class="revenue-step"><div class="step-num">4</div><strong>小程序购物入口</strong>：在「我的」页面或花粉预警高峰期在首页增加「今日推荐」卡片，场景化推荐（"花粉高，今天需要N95"）</div>
+      </div>
+    </div>
+
+    <!-- P3 B端合作 -->
+    <div class="revenue-card priority-p3">
+      <div class="revenue-header">
+        <div>
+          <div class="revenue-title">🏥 B端合作 — 医疗机构/品牌广告</div>
+          <div class="revenue-subtitle">依赖用户规模，适合中后期</div>
+        </div>
+        <div class="revenue-badges">
+          <span class="priority-flag pf-p3">⚪ P3 中长期</span>
+          <span class="status-tag tag-gray">启动条件：月活>5000</span>
+          <span class="status-tag tag-gray">月收入目标：10000-50000元</span>
+        </div>
+      </div>
+      <div class="revenue-body">
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">单次合作金额</div>
+          <div class="revenue-metric-value">3000-30000元</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">触达用户精准度</div>
+          <div class="revenue-metric-value">极高</div>
+        </div>
+        <div class="revenue-metric">
+          <div class="revenue-metric-label">启动门槛</div>
+          <div class="revenue-metric-value">较高</div>
+        </div>
+      </div>
+      <div class="revenue-steps">
+        <div class="revenue-step"><div class="step-num">1</div><strong>医疗机构合作</strong>：与耳鼻喉科诊所/脱敏治疗机构合作，为其引流精准患者，按CPA收费（每导流一个有效患者50-200元）</div>
+        <div class="revenue-step"><div class="step-num">2</div><strong>花粉季品牌广告</strong>：在花粉高峰期（春/秋），向口罩品牌、空净品牌出售公众号头条/小程序开屏推广，CPM或包月定价</div>
+        <div class="revenue-step"><div class="step-num">3</div><strong>脱敏疫苗/药企合作</strong>：以患者教育内容形式（非广告形式）与制药公司合作，制作科普内容获得赞助费</div>
+        <div class="revenue-step"><div class="step-num">4</div><strong>前提</strong>：必须先建立用户规模和品牌影响力，月活达到5000+才有谈判筹码</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ 第六节：执行策略 ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title">执行策略 — 2人团队的行动计划</div>
+    </div>
+
+    <div class="alert warning">
+      <span class="alert-icon">🔑</span>
+      <div><strong>2人团队分工建议</strong>：<strong>人员A</strong>（偏产品/运营）负责：小程序上线推进、用户运营、私域社群管理、数据分析；<strong>人员B</strong>（偏内容/创意）负责：公众号内容生产（借助AI工具）、选品评测内容、视频号内容探索。两人职责清晰，避免一件事两个人都在做又都没做好。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗓️ 分阶段执行路线图</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Phase 1 · 现在 → 2026年7月（6-7月）</div>
+          <div class="timeline-title">基础设施搭建 + 私域冷启动</div>
+          <div class="timeline-content">
+            小程序上线前的关键准备期。核心目标：把公众号已有读者导入私域，建立第一批种子用户池（目标200-300人）。同时推动小程序审核上线，赶在秋季花粉季前完成。
+          </div>
+          <div class="timeline-tasks">
+            <span class="timeline-task">✅ 公众号文章末尾增加"入群"引导语</span>
+            <span class="timeline-task">✅ 建立鼻炎患者交流微信群</span>
+            <span class="timeline-task">✅ 小程序微信审核提交</span>
+            <span class="timeline-task">✅ 准备3-5篇开群首发内容</span>
+            <span class="timeline-task">✅ 选定第一批联盟推广SKU（2-3款口罩/洗鼻器）</span>
+            <span class="timeline-task">✅ 开始私域日常运营节奏（每天1-2条群消息）</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Phase 2 · 2026年8月（秋季花粉季上线）</div>
+          <div class="timeline-title">小程序上线 + 首次商业化验证</div>
+          <div class="timeline-content">
+            利用秋季花粉高峰（蒿草/菊科花粉，华北地区8-10月）快速冷启动，验证用户留存和付费意愿。这是全年最重要的流量时间窗口，必须提前备好内容弹药。
+          </div>
+          <div class="timeline-tasks">
+            <span class="timeline-task">🎯 小程序正式上线（目标8月1日前）</span>
+            <span class="timeline-task">🎯 公众号10篇秋季花粉季内容矩阵</span>
+            <span class="timeline-task">🎯 小程序分享卡片裂变方案上线</span>
+            <span class="timeline-task">🎯 首个付费产品上线（管理手册PDF，39元）</span>
+            <span class="timeline-task">🎯 私域内精选商品首推（口罩/洗鼻器）</span>
+            <span class="timeline-task">🎯 验证核心KPI：次日留存>40%、打卡率>30%</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Phase 3 · 2026年9-11月</div>
+          <div class="timeline-title">数据验证 + 变现模式深化</div>
+          <div class="timeline-content">
+            根据小程序上线后的真实数据，验证用户需求和付费意愿。调整变现策略，深化运营效率。准备会员订阅功能，探索哪个付费点转化率最高。
+          </div>
+          <div class="timeline-tasks">
+            <span class="timeline-task">📊 分析打卡留存数据，优化核心流程</span>
+            <span class="timeline-task">📊 就诊报告付费功能MVP上线测试</span>
+            <span class="timeline-task">📊 私域群内深度运营（答疑/话题/打卡挑战）</span>
+            <span class="timeline-task">📊 第一个年卡会员方案内测</span>
+            <span class="timeline-task">📊 复盘联盟电商收入，决定是否升级SKU</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Phase 4 · 2026年12月 → 2027年Q1</div>
+          <div class="timeline-title">规模化 + 生态闭环</div>
+          <div class="timeline-content">
+            过了秋季高峰期，进入春季花粉季（3-5月）前的备战期。此时私域已有500+活跃用户，开始探索B端合作，并为春季流量高峰建立更完整的商业闭环。
+          </div>
+          <div class="timeline-tasks">
+            <span class="timeline-task">🚀 春季花粉季内容预热（2月开始）</span>
+            <span class="timeline-task">🚀 开始接触医疗机构/品牌合作</span>
+            <span class="timeline-task">🚀 视频号内容重启（短视频科普+直播答疑）</span>
+            <span class="timeline-task">🚀 会员体系完善，提高LTV</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ 第七节：视频号策略 ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-title">视频号为何失败 + 如何复启</div>
+    </div>
+
+    <p class="body-text">视频号"发了几个效果不好"通常有以下原因，先诊断再复启，盲目重试只是浪费精力：</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">🔍 失败原因诊断清单</div>
+        <table class="styled-table">
+          <thead>
+            <tr><th>可能原因</th><th>自测方法</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>内容形式不对</td>
+              <td>是否照着公众号文章讲稿直接拍视频？（太枯燥）</td>
+            </tr>
+            <tr>
+              <td>账号冷启动问题</td>
+              <td>前3条视频是否发给真实粉丝观看并互动？</td>
+            </tr>
+            <tr>
+              <td>没有强视觉开场</td>
+              <td>前3秒有没有让人想继续看的冲突/问题/场景？</td>
+            </tr>
+            <tr>
+              <td>选题不够钩子</td>
+              <td>"这个内容只有鼻炎患者看"够不够精准？</td>
+            </tr>
+            <tr>
+              <td>更新频率过低</td>
+              <td>是否发了2-3条就停了超过1周？</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">✅ 视频号重启建议方案</div>
+        <div class="revenue-step"><div class="step-num" style="background:var(--primary)">1</div><strong>定位：日常问题型，非科普讲课型</strong><br><span style="font-size:12px;color:var(--text-sub)">不拍"过敏性鼻炎的免疫机制"，拍"出门前5分钟的鼻炎患者日常"、"花粉高峰期这件事我必做"</span></div>
+        <div class="revenue-step"><div class="step-num" style="background:var(--primary)">2</div><strong>格式：60秒以内，口播+字幕</strong><br><span style="font-size:12px;color:var(--text-sub)">不需要精美剪辑，真实感比精美感更重要；结尾留一个问题让人评论</span></div>
+        <div class="revenue-step"><div class="step-num" style="background:var(--primary)">3</div><strong>联动小程序</strong><br><span style="font-size:12px;color:var(--text-sub)">每条视频结尾引导"今天花粉多少？扫下方小程序查查"，视频号成为小程序获客渠道</span></div>
+        <div class="revenue-step"><div class="step-num" style="background:var(--primary)">4</div><strong>不追求播放量，追求精准关注</strong><br><span style="font-size:12px;color:var(--text-sub)">1000个真实鼻炎患者关注>10万路人播放，私域转化才是目标</span></div>
+      </div>
+    </div>
+
+    <div class="alert warning">
+      <span class="alert-icon">⚠️</span>
+      <div><strong>时机建议</strong>：视频号暂时不要作为资源投入重点，等私域社群建立、小程序上线后，再以"引流小程序"为核心目标重启视频号，届时有产品可承接流量，转化更高。贸然重启视频号但没有接住流量的"水桶"，效率极低。</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ 第八节：关键指标 ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div class="section-title">关键指标体系 — 怎么知道走在正确的路上</div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card teal">
+        <div class="kpi-value">40%+</div>
+        <div class="kpi-label">小程序次日留存率</div>
+        <div class="kpi-sub">花粉季核心健康指标</div>
+      </div>
+      <div class="kpi-card yellow">
+        <div class="kpi-value">300人</div>
+        <div class="kpi-label">私域群目标（3个月内）</div>
+        <div class="kpi-sub">商业化启动最小规模</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-value">3%+</div>
+        <div class="kpi-label">付费转化率（Pro会员）</div>
+        <div class="kpi-sub">工具类产品健康基准</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-value">¥5000</div>
+        <div class="kpi-label">月收入冷启动目标（6个月内）</div>
+        <div class="kpi-sub">验证商业模型可行性</div>
+      </div>
+    </div>
+
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>指标类型</th>
+          <th>具体指标</th>
+          <th>观测周期</th>
+          <th>警戒线</th>
+          <th>健康值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>内容运营</td>
+          <td>公众号新增关注/周</td>
+          <td>每周</td>
+          <td>&lt;50人/周</td>
+          <td>&gt;200人/周</td>
+        </tr>
+        <tr>
+          <td>内容运营</td>
+          <td>文章平均阅读量</td>
+          <td>每篇</td>
+          <td>&lt;300阅读</td>
+          <td>&gt;1000阅读</td>
+        </tr>
+        <tr>
+          <td>工具留存</td>
+          <td>小程序次日留存</td>
+          <td>花粉季</td>
+          <td>&lt;25%</td>
+          <td>&gt;40%</td>
+        </tr>
+        <tr>
+          <td>工具留存</td>
+          <td>打卡率（打开用户中）</td>
+          <td>每周</td>
+          <td>&lt;20%</td>
+          <td>&gt;30%</td>
+        </tr>
+        <tr>
+          <td>私域运营</td>
+          <td>群内月活跃率</td>
+          <td>每月</td>
+          <td>&lt;20%</td>
+          <td>&gt;40%</td>
+        </tr>
+        <tr>
+          <td>商业变现</td>
+          <td>联盟佣金月收入</td>
+          <td>每月</td>
+          <td>&lt;500元</td>
+          <td>&gt;3000元</td>
+        </tr>
+        <tr>
+          <td>商业变现</td>
+          <td>知识付费月收入</td>
+          <td>每月</td>
+          <td>&lt;1000元</td>
+          <td>&gt;5000元</td>
+        </tr>
+        <tr>
+          <td>商业变现</td>
+          <td>会员订阅月收入</td>
+          <td>每月（上线3月后）</td>
+          <td>&lt;2000元</td>
+          <td>&gt;10000元</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ 第九节：风险与应对 ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <div class="section-title">风险预警 + 应对预案</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">🔴 高风险事项</div>
+        <div class="action-list">
+          <div class="action-item">
+            <div class="action-check">!</div>
+            <div class="action-text">
+              <strong>小程序审核不通过</strong>：医疗健康类小程序审核严格。<br>
+              应对：避免"鼻炎诊断/治疗"相关描述，定位为"症状记录工具"；提前准备合规说明材料
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-check">!</div>
+            <div class="action-text">
+              <strong>花粉数据API中断</strong>：核心功能依赖中国天气网API。<br>
+              应对：建立本地缓存机制（PRD已设计）；同时探索备用数据源（高德/和风天气）
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-check">!</div>
+            <div class="action-text">
+              <strong>公众号内容触红线被封</strong>：医疗健康内容被举报风险。<br>
+              应对：严格执行已有的"禁用词+合规红线"检查流程，每篇文章发前必过
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🟡 中风险事项</div>
+        <div class="action-list">
+          <div class="action-item">
+            <div class="action-check">~</div>
+            <div class="action-text">
+              <strong>私域用户活跃度快速衰减</strong>：建群容易维护难。<br>
+              应对：建立每周固定话题节奏（周一花粉预报、周四有奖问答等），内容驱动而非广告驱动
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-check">~</div>
+            <div class="action-text">
+              <strong>付费转化率过低</strong>：用户习惯免费工具。<br>
+              应对：将"就诊报告导出"设为最强付费驱动点，在用户就诊前有强烈付费动机时触发
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-check">~</div>
+            <div class="action-text">
+              <strong>两人精力不足，质量下滑</strong>：2人团队最大瓶颈。<br>
+              应对：AI辅助内容生产（已在用）；将公众号更新频次降至每周3篇，保质量优先于保数量
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ 第十节：行动清单 ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <div class="section-title">立即行动清单 — 接下来30天做什么</div>
+    </div>
+
+    <div class="summary-bar">
+      <div><div class="label">本月核心目标</div><div class="value">私域建群+小程序审核提交</div></div>
+      <div class="summary-divider"></div>
+      <div><div class="label">预期里程碑</div><div class="value">7月15日前建群200人</div></div>
+      <div class="summary-divider"></div>
+      <div><div class="label">商业化第一步</div><div class="value">首个联盟推广文章上线</div></div>
+      <div class="summary-divider"></div>
+      <div><div class="label">不做的事</div><div class="value">视频号、B端合作暂缓</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔥 本周必做（立即执行）</div>
+      <div class="action-list">
+        <div class="action-item">
+          <div class="action-check">W1</div>
+          <div class="action-text"><strong>私域建群</strong>：在最新一篇公众号文章末尾加入"扫码入群，鼻炎患者交流群"导引语，发布二维码。群欢迎语要包含：群规+入群利益点（如"每天早上推送本城花粉指数"）</div>
+        </div>
+        <div class="action-item">
+          <div class="action-check">W1</div>
+          <div class="action-text"><strong>小程序提交审核</strong>：整理小程序合规材料，按微信平台要求提交"健康管理工具"类目审核，关注审核反馈并快速响应</div>
+        </div>
+        <div class="action-item">
+          <div class="action-check">W1</div>
+          <div class="action-text"><strong>选定首批推广品</strong>：在京东联盟/淘宝联盟里搜索"N95口罩"、"洗鼻器"，选评分>4.7、销量高的SKU，申请联盟链接</div>
+        </div>
+        <div class="action-item">
+          <div class="action-check">W2</div>
+          <div class="action-text"><strong>首篇选品文章</strong>：写"鼻炎患者口罩选购指南：3款真实对比"，在文末加入带货链接，测试公众号流量的转化效果</div>
+        </div>
+        <div class="action-item">
+          <div class="action-check">W2</div>
+          <div class="action-text"><strong>整理付费产品方案</strong>：将现有管理指南8篇文章整合为PDF手册，设计封面，上架微信小商店，定价39元</div>
+        </div>
+        <div class="action-item">
+          <div class="action-check">W3</div>
+          <div class="action-text"><strong>私域运营启动</strong>：在群内启动"每日花粉早报"服务（手动/自动推送），建立私域内容节奏感，提升群内活跃度</div>
+        </div>
+        <div class="action-item">
+          <div class="action-check">W4</div>
+          <div class="action-text"><strong>数据复盘</strong>：统计4周内：私域群新增人数、选品文章转化数、付费手册销售数，根据数据决定下月优先级</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert success">
+      <span class="alert-icon">🎯</span>
+      <div>
+        <strong>最终建议：一个优先级最高的单一行动</strong><br>
+        如果以上内容看完之后只能做一件事，那就是：<strong>今天就建群，明天开始从公众号导流</strong>。私域社群是好鼻必一切商业化的基础设施——有了精准用户池，才能验证付费意愿、推动选品、测试会员，没有私域的变现都是空中楼阁。这件事不需要等小程序上线，不需要等视频号成熟，现在就能做，且成本为零。
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ FOOTER ============ -->
+<div class="report-footer">
+  <div><strong>好鼻必 · 商业分析与变现路径报告</strong> · 2026年6月3日</div>
+  <div style="margin-top:6px;">本报告基于 MVP PRD v1.0、公众号运营现状及市场格局综合分析生成 · 重要决策请结合实际情况审定</div>
+  <div style="margin-top:4px;">适用于：好鼻必产品团队内部决策参考 · 不构成任何投资或医疗建议</div>
+</div>
+
+</body>
+</html>

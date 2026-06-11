@@ -1,0 +1,610 @@
+.page {
+  min-height: 100vh;
+  background: #F5F6F8;
+  padding-bottom: 120rpx;
+}
+
+.city-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  background: #FFFFFF;
+  color: #1E293B;
+  border-bottom: 1rpx solid #E2E8F0;
+}
+
+.city-bar-left {
+  display: flex;
+  align-items: center;
+}
+
+.city-icon-svg {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.city-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-left: 8rpx;
+  margin-right: 12rpx;
+}
+
+.city-arrow-svg {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.city-bar-right {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 16rpx;
+}
+
+.city-update-time {
+  font-size: 22rpx;
+  color: #94A3B8;
+}
+
+.sync-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  background: #E6F7F4;
+  flex-shrink: 0;
+}
+
+.sync-btn-text {
+  font-size: 24rpx;
+  color: #2DB5A5;
+  font-weight: 500;
+}
+
+.loading, .error-state, .nodata-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.nodata-emoji {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.nodata-text {
+  font-size: 34rpx;
+  color: #1E293B;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+  line-height: 1.3;
+}
+
+.nodata-hint {
+  font-size: 24rpx;
+  color: #94A3B8;
+  margin-bottom: 32rpx;
+  line-height: 1.4;
+}
+
+.error-text {
+  color: #94A3B8;
+  font-size: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.retry-btn {
+  background: #2DB5A5;
+  color: white;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  padding: 12rpx 48rpx;
+  box-shadow: 0 4rpx 16rpx rgba(45, 181, 165, 0.25);
+}
+
+.retry-btn.outline {
+  background: transparent;
+  color: #2DB5A5;
+  border: 2rpx solid #2DB5A5;
+  box-shadow: none;
+}
+
+.nodata-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.nodata-btns .retry-btn {
+  margin-top: 0;
+}
+
+.content {
+  padding: 24rpx 32rpx;
+}
+
+/* 花粉指数主视觉区 */
+.pollen-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0;
+  background: white;
+  border-radius: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 24rpx rgba(45, 181, 165, 0.06);
+}
+
+.hero-icon {
+  font-size: 80rpx;
+}
+
+.hero-icon-svg {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.hero-label {
+  font-size: 28rpx;
+  color: #64748B;
+  margin: 16rpx 0 4rpx;
+  line-height: 1.6;
+}
+
+.hero-date {
+  font-size: 24rpx;
+  color: #94A3B8;
+  margin-bottom: 16rpx;
+  line-height: 1.4;
+}
+
+.hero-level {
+  font-size: 64rpx;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero-value {
+  font-size: 24rpx;
+  color: #94A3B8;
+  margin-top: 8rpx;
+  line-height: 1.4;
+}
+
+/* 行动引导卡片 */
+.action-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #E6F7F5, #FFFFFF);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+  border: 2rpx solid #B2E5DE;
+  box-shadow: 0 2rpx 16rpx rgba(45, 181, 165, 0.08);
+}
+
+.action-card-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.action-card-icon {
+  width: 56rpx;
+  height: 56rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.action-card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.action-card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.4;
+  margin-bottom: 4rpx;
+}
+
+.action-card-sub {
+  font-size: 24rpx;
+  color: #64748B;
+  line-height: 1.4;
+}
+
+.action-card-arrow {
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+/* 花粉趋势行 */
+.trend-section {
+  background: white;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.trend-scroll {
+  width: 100%;
+}
+
+.trend-row {
+  display: flex;
+  gap: 20rpx;
+  padding: 4rpx 0;
+}
+
+.trend-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #F8FAFC;
+  border-radius: 16rpx;
+  padding: 18rpx 24rpx;
+  min-width: 120rpx;
+  flex-shrink: 0;
+}
+
+/* 今天优先显示：品牌色边框 + 浅青底色 */
+.trend-today {
+  background: #E6F7F5;
+  border: 3rpx solid #2DB5A5;
+  box-shadow: 0 2rpx 12rpx rgba(45, 181, 165, 0.15);
+}
+
+.trend-date {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.3;
+}
+
+.trend-date-sub {
+  font-size: 20rpx;
+  color: #94A3B8;
+  margin-top: 2rpx;
+  line-height: 1.3;
+}
+
+.trend-level-text {
+  font-size: 24rpx;
+  color: #475569;
+  margin-top: 10rpx;
+  line-height: 1.3;
+}
+
+.trend-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-top: 8rpx;
+}
+
+/* 色条 */
+.color-bar-container {
+  background: white;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.bar-season {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.bar-unit {
+  font-size: 20rpx;
+  color: #94A3B8;
+}
+
+.color-bar {
+  display: flex;
+  height: 28rpx;
+  gap: 3rpx;
+}
+
+.bar-segment {
+  flex: 1;
+  border-radius: 6rpx;
+  transition: all 0.2s ease;
+}
+
+.segment-active {
+  box-shadow: 0 0 0 4rpx rgba(255, 255, 255, 0.9), 0 2rpx 12rpx rgba(0, 0, 0, 0.15);
+  z-index: 1;
+}
+
+.bar-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #94A3B8;
+  line-height: 1.4;
+}
+
+.label-active {
+  font-weight: 700;
+  font-size: 22rpx;
+}
+
+.bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #F1F5F9;
+  gap: 16rpx 0;
+}
+
+.legend-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 33.33%;
+  padding: 8rpx 0;
+}
+
+.legend-bar {
+  width: 48rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+  margin-bottom: 10rpx;
+  flex-shrink: 0;
+}
+
+.legend-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.legend-name {
+  font-size: 22rpx;
+  color: #475569;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.legend-range {
+  font-size: 18rpx;
+  color: #94A3B8;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* 致敏花粉 */
+.species-section, .advice-section, .source-section {
+  background: white;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 10rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1E293B;
+  display: block;
+  line-height: 1.3;
+}
+
+.species-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.species-tag {
+  background: #E6F7F5;
+  padding: 12rpx 24rpx;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  color: #1A8A7D;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+}
+
+.species-tag-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 6rpx;
+}
+
+.advice-text, .tomorrow-text {
+  font-size: 28rpx;
+  color: #1E293B;
+  line-height: 1.6;
+}
+
+.source-section {
+  background: transparent;
+  box-shadow: none;
+  padding: 16rpx 0;
+}
+
+.source-title-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.source-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 8rpx;
+  margin-top: 2rpx;
+  flex-shrink: 0;
+}
+
+.source-text, .source-time, .source-confidence {
+  font-size: 24rpx;
+  color: #94A3B8;
+  display: block;
+  margin-bottom: 4rpx;
+  line-height: 1.4;
+}
+
+/* ======== 物种详情底部弹窗 ======== */
+.species-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.species-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.species-sheet {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: #FFFFFF;
+  border-radius: 40rpx 40rpx 0 0;
+  z-index: 101;
+  padding: 16rpx 32rpx 60rpx 32rpx;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+}
+
+.species-sheet.show {
+  transform: translateY(0);
+}
+
+.species-sheet-handle {
+  width: 60rpx;
+  height: 6rpx;
+  background: #D1D5DB;
+  border-radius: 3rpx;
+  margin: 0 auto 24rpx;
+}
+
+.species-sheet-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #E5E7EB;
+}
+
+.species-sheet-icon {
+  width: 72rpx;
+  height: 72rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.species-sheet-name {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.3;
+}
+
+.species-sheet-body {
+  margin-bottom: 24rpx;
+}
+
+.species-info-row {
+  display: flex;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #F1F5F9;
+}
+
+.species-info-label {
+  width: 80rpx;
+  font-size: 26rpx;
+  color: #94A3B8;
+  flex-shrink: 0;
+}
+
+.species-info-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1E293B;
+  line-height: 1.5;
+}
+
+.species-info-desc {
+  border-bottom: none;
+  flex-direction: column;
+}
+
+.species-info-desc .species-info-label {
+  margin-bottom: 8rpx;
+}
+
+.species-protection-box {
+  background: #E6F7F5;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-top: 16rpx;
+  border-left: 6rpx solid #2DB5A5;
+}
+
+.species-protection-label {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A8A7D;
+  margin-bottom: 6rpx;
+}
+
+.species-protection-text {
+  font-size: 28rpx;
+  color: #1E293B;
+  line-height: 1.6;
+}
+
+.species-sheet-close {
+  width: 100%;
+  padding: 24rpx 0;
+  background: #F1F5F9;
+  border-radius: 18rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: #64748B;
+  font-weight: 500;
+}

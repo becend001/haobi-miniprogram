@@ -1,0 +1,106 @@
+/**app.wxss**/
+
+/* ========== CSS 变量 - 设计系统 ========== */
+page {
+  /* 品牌色 */
+  --color-primary: #2DB5A5;
+  --color-primary-dark: #1A8A7D;
+  --color-primary-light: #E6F7F5;
+
+  /* 语义色 */
+  --color-success: #22C55E;
+  --color-success-bg: #F0FDF4;
+  --color-mild: #EAB308;
+  --color-mild-bg: #FEFCE8;
+  --color-moderate: #F97316;
+  --color-moderate-bg: #FFF7ED;
+  --color-severe: #EF4444;
+  --color-severe-bg: #FEF2F2;
+  --color-pollen: #F59E0B;
+
+  /* 文字色阶 */
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-text-tertiary: #94A3B8;
+  --color-text-disabled: #CBD5E1;
+
+  /* 背景/边框 */
+  --color-bg-page: #F5F6F8;
+  --color-bg-card: #FFFFFF;
+  --color-bg-subtle: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-divider: #F1F5F9;
+
+  /* 圆角 */
+  --radius-lg: 32rpx;
+  --radius-md: 24rpx;
+  --radius-sm: 16rpx;
+  --radius-xs: 8rpx;
+
+  /* 阴影 */
+  --shadow-card: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+  --shadow-card-raised: 0 4rpx 24rpx rgba(0, 0, 0, 0.04);
+  --shadow-button: 0 4rpx 20rpx rgba(45, 181, 165, 0.25);
+}
+
+/* ========== 全局基础 ========== */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+} 
+
+button {
+  background: initial;
+}
+
+button:focus{
+  outline: 0;
+}
+
+button::after{
+  border: none;
+}
+
+page {
+  background: var(--color-bg-page);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+               'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue',
+               Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  font-size: 28rpx;
+  color: var(--color-text-primary);
+  animation: pageFadeIn 0.25s ease-out;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== 统一交互反馈 ========== */
+.hover-opacity {
+  transition: opacity 0.15s ease;
+}
+.hover-opacity:active {
+  opacity: 0.7;
+}
+
+.hover-scale {
+  transition: transform 0.15s ease;
+}
+.hover-scale:active {
+  transform: scale(0.96);
+}
+
+/* 通用图标基础样式 */
+.icon-img {
+  display: inline-block;
+  vertical-align: middle;
+}

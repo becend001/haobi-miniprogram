@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="81" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 剪贴板主体 -->
+  <rect x="5" y="4" width="14" height="18" rx="2.5"/>
+  <!-- 顶部夹子 -->
+  <rect x="8" y="2" width="8" height="4" rx="1.5"/>
+  <!-- 分隔线 -->
+  <line x1="8" y1="10" x2="16" y2="10"/>
+  <!-- 勾 -->
+  <polyline points="8,14 10.5,17 16,11"/>
+</svg>

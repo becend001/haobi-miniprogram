@@ -1,0 +1,225 @@
+<view class="page">
+  <!-- 顶部城市切换 -->
+  <view class="city-bar">
+    <view class="city-bar-left" bindtap="onCityTap">
+      <image class="city-icon-svg" src="/images/icons/location.svg"/>
+      <text class="city-name">{{city}}</text>
+      <image class="city-arrow-svg" src="/images/icons/chevron-down.svg"/>
+    </view>
+    <view class="city-bar-right">
+      <text class="city-update-time" wx:if="{{pollenData.today.updated_at}}">更新于 {{pollenData.today.updated_at}}</text>
+      <view class="sync-btn hover-opacity" catchtap="onManualSync">
+        <text class="sync-btn-text">刷新</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 无数据状态 -->
+  <view wx:elif="{{noData}}" class="nodata-state">
+    <text class="nodata-emoji">📭</text>
+    <text class="nodata-text">{{city}}暂未覆盖花粉监测</text>
+    <text class="nodata-hint">该城市暂无花粉监测数据，你可以查看附近有监测的城市，或直接去记录今日症状</text>
+    <view class="nodata-btns">
+      <button class="retry-btn hover-opacity" bindtap="onCityTap">切换城市</button>
+      <button class="retry-btn outline hover-opacity" bindtap="goCheckin">去记录</button>
+    </view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:elif="{{error}}" class="error-state">
+    <text class="error-text">网络连接失败</text>
+    <button class="retry-btn hover-opacity" bindtap="onRetry">重试</button>
+  </view>
+
+  <!-- 正常内容 -->
+  <view wx:else class="content">
+    <!-- 花粉指数主视觉区 -->
+    <view class="pollen-hero">
+      <image class="hero-icon-svg" src="/images/icons/pollen.svg"/>
+      <text class="hero-label">花粉指数</text>
+      <text class="hero-date">{{dateText}}</text>
+      <text class="hero-level" style="color: {{pollenData.today.color}}">
+        {{pollenData.today.level_text}}
+      </text>
+      <text class="hero-value" wx:if="{{pollenData.today.index_level != null}}">
+        指数值 {{pollenData.today.index_value || 0}}
+      </text>
+      <text class="hero-value" wx:else>暂无数据</text>
+    </view>
+
+    <!-- 行动引导卡片：从花粉数据引导去打卡 -->
+    <view class="action-card" wx:if="{{pollenData.today.index_level != null}}" bindtap="goCheckin">
+      <view class="action-card-left">
+        <image class="action-card-icon" src="/images/icons/clipboard.svg"/>
+        <view class="action-card-body">
+          <text class="action-card-title">{{actionCardTitle}}</text>
+          <text class="action-card-sub">持续记录帮你找到属于自己的花粉耐受阈值</text>
+        </view>
+      </view>
+      <image class="action-card-arrow" src="/images/icons/chevron-right.svg"/>
+    </view>
+
+    <!-- 花粉趋势（过去3天 + 今天 + 明天） -->
+    <view class="trend-section" wx:if="{{trendDays.length > 0}}">
+      <view class="section-title-row">
+        <image class="section-title-icon" src="/images/icons/clock.svg"/>
+        <text class="section-title">花粉趋势</text>
+      </view>
+      <scroll-view class="trend-scroll" scroll-x="{{true}}" enhanced show-scrollbar="{{false}}" scroll-into-view="trend-today" scroll-with-animation="{{true}}">
+        <view class="trend-row">
+          <view class="trend-card {{item.isToday ? 'trend-today' : ''}}" wx:for="{{trendDays}}" wx:key="date" id="{{item.dayId}}">
+            <text class="trend-date">{{item.label}}</text>
+            <text class="trend-date-sub">{{item.dateStr}}</text>
+            <text class="trend-level-text">{{item.level_text}}</text>
+            <view class="trend-dot" style="background: {{item.color || '#C4A39F'}}"></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 色条（6档，补丁一 1.4.1）+ 浓度图例 -->
+    <view class="color-bar-container">
+      <view class="bar-header">
+        <text class="bar-season">夏秋</text>
+        <text class="bar-unit">花粉数量（粒/千平方毫米）</text>
+      </view>
+      <view class="color-bar">
+        <view class="bar-segment {{pollenData.today.index_level <= 1 ? 'segment-active' : ''}}" style="background: #999999"></view>
+        <view class="bar-segment {{pollenData.today.index_level === 2 ? 'segment-active' : ''}}" style="background: #81CB31"></view>
+        <view class="bar-segment {{pollenData.today.index_level === 3 ? 'segment-active' : ''}}" style="background: #A1FF3D"></view>
+        <view class="bar-segment {{pollenData.today.index_level === 4 ? 'segment-active' : ''}}" style="background: #F5EE32"></view>
+        <view class="bar-segment {{pollenData.today.index_level === 5 ? 'segment-active' : ''}}" style="background: #FFAF13"></view>
+        <view class="bar-segment {{pollenData.today.index_level === 6 ? 'segment-active' : ''}}" style="background: #FF2319"></view>
+      </view>
+      <view class="bar-labels">
+        <text class="{{pollenData.today.index_level <= 1 ? 'label-active' : ''}}" style="{{pollenData.today.index_level <= 1 ? 'color:' + pollenData.today.color + ';' : ''}}">未检测</text>
+        <text class="{{pollenData.today.index_level === 2 ? 'label-active' : ''}}" style="{{pollenData.today.index_level === 2 ? 'color:' + pollenData.today.color + ';' : ''}}">很低</text>
+        <text class="{{pollenData.today.index_level === 3 ? 'label-active' : ''}}" style="{{pollenData.today.index_level === 3 ? 'color:' + pollenData.today.color + ';' : ''}}">低</text>
+        <text class="{{pollenData.today.index_level === 4 ? 'label-active' : ''}}" style="{{pollenData.today.index_level === 4 ? 'color:' + pollenData.today.color + ';' : ''}}">中</text>
+        <text class="{{pollenData.today.index_level === 5 ? 'label-active' : ''}}" style="{{pollenData.today.index_level === 5 ? 'color:' + pollenData.today.color + ';' : ''}}">高</text>
+        <text class="{{pollenData.today.index_level === 6 ? 'label-active' : ''}}" style="{{pollenData.today.index_level === 6 ? 'color:' + pollenData.today.color + ';' : ''}}">很高</text>
+      </view>
+      <view class="bar-legend">
+        <view class="legend-item">
+          <view class="legend-bar" style="background: #999999"></view>
+          <view class="legend-info">
+            <text class="legend-name">未检测到花粉</text>
+            <text class="legend-range">=0</text>
+          </view>
+        </view>
+        <view class="legend-item">
+          <view class="legend-bar" style="background: #81CB31"></view>
+          <view class="legend-info">
+            <text class="legend-name">很低</text>
+            <text class="legend-range">1~20</text>
+          </view>
+        </view>
+        <view class="legend-item">
+          <view class="legend-bar" style="background: #A1FF3D"></view>
+          <view class="legend-info">
+            <text class="legend-name">低</text>
+            <text class="legend-range">21~60</text>
+          </view>
+        </view>
+        <view class="legend-item">
+          <view class="legend-bar" style="background: #F5EE32"></view>
+          <view class="legend-info">
+            <text class="legend-name">中</text>
+            <text class="legend-range">61~170</text>
+          </view>
+        </view>
+        <view class="legend-item">
+          <view class="legend-bar" style="background: #FFAF13"></view>
+          <view class="legend-info">
+            <text class="legend-name">高</text>
+            <text class="legend-range">171~390</text>
+          </view>
+        </view>
+        <view class="legend-item">
+          <view class="legend-bar" style="background: #FF2319"></view>
+          <view class="legend-info">
+            <text class="legend-name">很高</text>
+            <text class="legend-range">>=391</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 致敏花粉标签（补丁二） -->
+    <view class="species-section" wx:if="{{species.length > 0}}">
+      <view class="section-title-row">
+        <image class="section-title-icon" src="/images/icons/plant.svg"/>
+        <text class="section-title">主要致敏花粉</text>
+      </view>
+      <view class="species-tags">
+        <view
+          class="species-tag hover-opacity"
+          wx:for="{{species}}"
+          wx:key="name"
+          bindtap="onSpeciesTap"
+          data-species="{{item}}"
+        >
+          <image class="species-tag-icon" src="/images/icons/plant.svg"/>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 出行建议 -->
+    <view class="advice-section">
+      <view class="section-title-row">
+        <image class="section-title-icon" src="/images/icons/lightbulb.svg"/>
+        <text class="section-title">出行建议</text>
+      </view>
+      <text class="advice-text">{{adviceText}}</text>
+    </view>
+
+    <!-- 数据来源 -->
+    <view class="source-section">
+      <view class="source-title-row">
+        <image class="source-icon" src="/images/icons/warning.svg"/>
+        <text class="source-text">数据来源：中国天气网 & 北京同仁医院</text>
+      </view>
+      <text class="source-time">更新时间：{{pollenData.updated_at}}</text>
+      <text class="source-confidence">
+        置信度：{{pollenData.today.confidence === 'measured' ? '实测数据' : '预测数据'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 物种详情底部弹窗 -->
+  <view class="species-mask {{showSpeciesSheet ? 'show' : ''}}" bindtap="closeSpeciesSheet"></view>
+  <view class="species-sheet {{showSpeciesSheet ? 'show' : ''}}">
+    <view class="species-sheet-handle"></view>
+    <view class="species-sheet-header">
+      <image class="species-sheet-icon" src="{{speciesIcon}}"/>
+      <text class="species-sheet-name">{{speciesDetail.name}}</text>
+    </view>
+    <view class="species-sheet-body">
+      <view class="species-info-row">
+        <text class="species-info-label">花期</text>
+        <text class="species-info-value">{{speciesDetail.peak_period}}</text>
+      </view>
+      <view class="species-info-row">
+        <text class="species-info-label">分布</text>
+        <text class="species-info-value">{{speciesDetail.distribution}}</text>
+      </view>
+      <view class="species-info-row species-info-desc">
+        <text class="species-info-label">简介</text>
+        <text class="species-info-value">{{speciesDetail.description}}</text>
+      </view>
+      <view class="species-protection-box">
+        <text class="species-protection-label">🛡️ 防护建议</text>
+        <text class="species-protection-text">{{speciesDetail.protection}}</text>
+      </view>
+    </view>
+    <view class="species-sheet-close" bindtap="closeSpeciesSheet">
+      <text>关闭</text>
+    </view>
+  </view>
+</view>

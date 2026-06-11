@@ -1,0 +1,110 @@
+.page {
+  min-height: 100vh;
+  background: #F5F6F8;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.search-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  background: #F1F5F9;
+  border-radius: 16rpx;
+  padding: 16rpx 24rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* 搜索结果 */
+.search-results {
+  background: white;
+}
+
+.no-result {
+  padding: 60rpx 0;
+  text-align: center;
+  color: #94A3B8;
+  font-size: 28rpx;
+}
+
+.city-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #E2E8F0;
+}
+
+.city-item:active {
+  background: #E6F7F5;
+}
+
+.city-name {
+  font-size: 28rpx;
+  color: #1E293B;
+}
+
+.city-region {
+  font-size: 24rpx;
+  color: #94A3B8;
+  line-height: 1.4;
+}
+
+/* 热门城市 */
+.browse-mode {
+  padding-bottom: 40rpx;
+}
+
+.section {
+  margin: 24rpx 32rpx 0;
+}
+
+.section-title {
+  display: block;
+  font-size: 24rpx;
+  color: #94A3B8;
+  margin-bottom: 16rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.hot-tag {
+  padding: 16rpx 32rpx;
+  background: white;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #1E293B;
+  border: 1rpx solid #E2E8F0;
+}
+
+.hot-tag:active {
+  background: #E6F7F5;
+  border-color: #2DB5A5;
+}
+
+/* 区域城市列表 */
+.city-list {
+  background: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+}

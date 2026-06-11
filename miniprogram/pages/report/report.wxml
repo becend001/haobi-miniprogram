@@ -1,0 +1,106 @@
+<view class="page">
+  <view class="nav-bar">
+    <text class="nav-back hover-opacity" bindtap="goBack">← 返回</text>
+    <text class="nav-title">过敏报告</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state">
+    <text>生成报告中...</text>
+  </view>
+
+  <view wx:elif="{{report}}" class="report-content">
+    <!-- 报告头部 -->
+    <view class="report-header">
+      <text class="report-title">过敏报告</text>
+      <view class="report-divider"></view>
+      <text class="report-info">记录周期：{{periodStart}} - {{periodEnd}}</text>
+      <text class="report-info">累计记录：{{report.total_checkins}} 天</text>
+    </view>
+
+    <!-- 一、症状总览 -->
+    <view class="section">
+      <text class="section-title">一、症状总览</text>
+      <view wx:for="{{report.severity_summary}}" wx:key="level" class="summary-row">
+        <text class="summary-name">{{item.name}}</text>
+        <text class="summary-days">{{item.days}}天</text>
+        <view class="summary-bar-bg">
+          <view class="summary-bar-fill" style="width: {{item.pct * 100}}%; background: {{index === 0 ? '#22C55E' : index === 1 ? '#EAB308' : index === 2 ? '#F97316' : '#EF4444'}};"></view>
+          </view>
+        <text class="summary-pct">{{item.pct}}%</text>
+      </view>
+    </view>
+
+    <!-- 二、伴随症状排行 -->
+    <view class="section" wx:if="{{report.tag_summary.length > 0}}">
+      <text class="section-title">二、伴随症状排行</text>
+      <view wx:for="{{report.tag_summary}}" wx:key="name" class="tag-rank-row">
+        <text class="tag-rank-name">{{item.name}}</text>
+        <view class="tag-rank-bar-bg">
+          <view class="tag-rank-bar-fill" style="width: {{item.count / report.total_checkins * 100}}%;"></view>
+        </view>
+        <text class="tag-rank-count">{{item.count}}次</text>
+      </view>
+    </view>
+
+    <!-- 三、花粉指数关联 -->
+    <view class="section">
+      <text class="section-title">三、花粉指数关联</text>
+      <view wx:for="{{report.pollen_correlation}}" wx:key="pollen_level" class="correlation-row">
+        <text class="corr-level">花粉{{pollenLevelNames[item.pollen_level] || item.pollen_level}}</text>
+        <view class="corr-bar-bg">
+          <view class="corr-bar-fill" style="width: {{item.discomfort_rate}}%;"></view>
+        </view>
+        <text class="corr-rate">{{item.discomfort_rate}}%</text>
+      </view>
+    </view>
+
+    <!-- 四、过敏诱因（预估） -->
+    <view class="section" wx:if="{{report.trigger_summary.length > 0}}">
+      <text class="section-title">四、过敏诱因（预估）</text>
+      <text class="section-desc">基于您记录的诱因标签，分析不适日占比</text>
+      <view wx:for="{{report.trigger_summary}}" wx:key="name" class="correlation-row">
+        <text class="corr-level">{{item.name}}</text>
+        <view class="corr-bar-bg">
+          <view class="corr-bar-fill" style="width: {{item.discomfort_rate}}%;"></view>
+        </view>
+        <text class="corr-rate">{{item.discomfort_rate}}%</text>
+      </view>
+    </view>
+
+    <!-- 五、每日症状-花粉趋势 -->
+    <view class="section">
+      <text class="section-title">五、每日趋势</text>
+      <view class="chart-container-trend">
+        <canvas type="2d" id="trendChart" class="chart-canvas-trend"></canvas>
+      </view>
+      <view class="trend-legend">
+        <view class="legend-item">
+          <view class="legend-box"></view>
+          <text class="legend-text">症状等级</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot"></view>
+          <text class="legend-text">花粉等级</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 免责声明 -->
+    <view class="disclaimer">
+      <view class="disclaimer-title-row">
+        <image class="disclaimer-icon" src="/images/icons/warning.svg"/>
+        <text class="disclaimer-text">本报告仅基于用户自主记录的症状数据生成，不构成任何医学诊断或治疗建议。请结合医生专业判断。</text>
+      </view>
+    </view>
+
+    <!-- 导出按钮 -->
+    <view class="export-btn hover-opacity" bindtap="exportText">
+      <image class="export-btn-icon" src="/images/icons/clipboard.svg"/>
+      <text>复制文字版</text>
+    </view>
+  </view>
+  <view wx:else class="empty-state">
+    <text>记录不足7天，继续记录，7天后可生成过敏报告</text>
+  </view>
+</view>

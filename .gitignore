@@ -1,0 +1,21 @@
+# 依赖
+node_modules/
+
+# 微信开发者工具生成的本地配置（含个人路径）
+project.private.config.json
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# 临时文件
+*.tmp
+*.temp

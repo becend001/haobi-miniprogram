@@ -1,0 +1,329 @@
+.page {
+  min-height: 100vh;
+  background: #F5F6F8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 32rpx;
+}
+
+.success-icon {
+  font-size: 120rpx;
+  margin-bottom: 16rpx;
+}
+
+.success-icon-wrap {
+  margin-bottom: 16rpx;
+}
+
+.success-icon-svg {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.success-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #22C55E;
+  margin-bottom: 8rpx;
+  line-height: 1.3;
+}
+
+/* 连续打卡徽章 */
+.streak-badge {
+  display: flex;
+  align-items: baseline;
+  background: linear-gradient(135deg, #E6F7F5, #D2F0EB);
+  border-radius: 20rpx;
+  padding: 12rpx 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.streak-num {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #1A8A7D;
+  margin-right: 6rpx;
+  line-height: 1;
+}
+
+.streak-label {
+  font-size: 26rpx;
+  color: #2DB5A5;
+  font-weight: 600;
+}
+
+.med-tag {
+  display: flex;
+  align-items: center;
+  background: #E6F7F5;
+  border-radius: 20rpx;
+  padding: 10rpx 24rpx;
+  margin-bottom: 16rpx;
+  font-size: 26rpx;
+  color: #1A8A7D;
+  font-weight: 600;
+}
+
+.med-tag-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 8rpx;
+}
+
+.scene-tag {
+  background: #EEF2FF;
+  color: #4338CA;
+}
+
+.scene-tag-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.summary {
+  font-size: 34rpx;
+  color: #1E293B;
+  margin-bottom: 24rpx;
+  line-height: 1.3;
+}
+
+/* 个性化建议卡片 */
+.advice-card {
+  width: 100%;
+  background: linear-gradient(135deg, #FFF7ED, #FFFFFF);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #FED7AA;
+}
+
+.advice-label-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.advice-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 8rpx;
+}
+
+.advice-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #C2410C;
+  line-height: 1.3;
+}
+
+.advice-text {
+  font-size: 28rpx;
+  color: #1E293B;
+  line-height: 1.6;
+}
+
+/* 备注卡片 */
+.note-card {
+  width: 100%;
+  background: white;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.note-label {
+  font-size: 24rpx;
+  color: #94A3B8;
+  margin-bottom: 8rpx;
+}
+
+.note-text {
+  font-size: 28rpx;
+  color: #475569;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.env-card {
+  width: 100%;
+  background: white;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.env-row {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #1E293B;
+  padding: 8rpx 0;
+  line-height: 1.6;
+}
+
+.env-row-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+}
+
+.insight-card {
+  width: 100%;
+  background: #E6F7F5;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  border-left: 6rpx solid #2DB5A5;
+}
+
+.insight-label-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.insight-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 8rpx;
+}
+
+.insight-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A8A7D;
+  line-height: 1.3;
+}
+
+.insight-text {
+  font-size: 28rpx;
+  color: #1E293B;
+  line-height: 1.6;
+}
+
+.progress-section {
+  width: 100%;
+  background: white;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.progress-title-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.progress-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 10rpx;
+}
+
+.progress-text {
+  display: block;
+  font-size: 28rpx;
+  color: #1E293B;
+  line-height: 1.6;
+}
+
+.progress-bar-bg {
+  height: 16rpx;
+  background: #EEEEEE;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #2DB5A5;
+  border-radius: 8rpx;
+}
+
+/* 订阅提醒引导卡片 */
+.subscribe-card {
+  width: 100%;
+  background: linear-gradient(135deg, #E6F7F5, #FFFFFF);
+  border-radius: 24rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #2DB5A5;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.subscribe-close {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subscribe-close-icon {
+  width: 32rpx;
+  height: 32rpx;
+  opacity: 0.4;
+}
+
+.subscribe-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-top: 8rpx;
+}
+
+.subscribe-bell {
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 12rpx;
+}
+
+.subscribe-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A8A7D;
+  margin-bottom: 8rpx;
+  line-height: 1.3;
+}
+
+.subscribe-desc {
+  font-size: 26rpx;
+  color: #64748B;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.subscribe-btn {
+  width: 80%;
+  margin: 0 auto;
+  padding: 20rpx 0;
+  background: #2DB5A5;
+  border-radius: 18rpx;
+  text-align: center;
+  color: white;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.back-btn {
+  width: 80%;
+  padding: 24rpx 0;
+  background: #2DB5A5;
+  border-radius: 18rpx;
+  text-align: center;
+  color: white;
+  font-size: 34rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 20rpx rgba(45, 181, 165, 0.25);
+}
